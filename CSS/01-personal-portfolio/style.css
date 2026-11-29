@@ -290,3 +290,16 @@ header .social-links a:hover {
     color: #172554;
     transform: translateY(-3px);
 }
+
+/* Professional Profile Photo */
+
+.profile-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    margin-bottom: 25px;
+}

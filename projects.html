@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>My Web Development Projects</title>
+    <title>My Projects Dashboard</title>
 
     <style>
         * {
@@ -23,18 +22,17 @@
 
         header {
             text-align: center;
-            padding: 65px 20px 45px;
+            padding: 55px 20px;
             background: linear-gradient(135deg, #1e3a8a, #312e81);
         }
 
         header h1 {
-            font-size: clamp(30px, 5vw, 46px);
-            margin-bottom: 12px;
+            font-size: clamp(28px, 5vw, 44px);
+            margin-bottom: 10px;
         }
 
         header p {
             color: #dbeafe;
-            font-size: 17px;
         }
 
         .container {
@@ -43,25 +41,86 @@
             padding: 35px 20px;
         }
 
-        .section-title {
-            font-size: 25px;
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #1e293b;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .stat-card h2 {
+            color: #60a5fa;
+            font-size: 30px;
+        }
+
+        .stat-card p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            font-size: 16px;
             margin-bottom: 20px;
+        }
+
+        .search-box::placeholder {
+            color: #94a3b8;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 1px solid #475569;
+            border-radius: 25px;
+            background: #1e293b;
+            color: white;
+            cursor: pointer;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .section-title {
             color: #93c5fd;
+            font-size: 24px;
+            margin: 30px 0 18px;
         }
 
         .project-grid {
             display: grid;
             grid-template-columns:
-                repeat(auto-fit, minmax(240px, 1fr));
+                repeat(auto-fit, minmax(230px, 1fr));
             gap: 20px;
-            margin-bottom: 45px;
         }
 
         .project-card {
             background: #1e293b;
             border: 1px solid #334155;
-            padding: 23px;
-            border-radius: 13px;
+            padding: 22px;
+            border-radius: 12px;
             transition: 0.3s;
         }
 
@@ -71,31 +130,27 @@
         }
 
         .project-card h3 {
-            font-size: 19px;
-            margin-bottom: 10px;
+            margin: 12px 0;
         }
 
         .project-card p {
             color: #cbd5e1;
             font-size: 14px;
-            min-height: 48px;
-            margin-bottom: 18px;
+            min-height: 45px;
+            margin-bottom: 15px;
         }
 
         .tag {
             display: inline-block;
             background: #1d4ed8;
-            color: white;
-            padding: 4px 10px;
+            padding: 4px 11px;
             border-radius: 20px;
             font-size: 12px;
-            margin-bottom: 15px;
         }
 
         .project-link {
-            display: inline-block;
-            text-decoration: none;
             color: #93c5fd;
+            text-decoration: none;
             font-weight: bold;
         }
 
@@ -103,11 +158,22 @@
             color: white;
         }
 
+        #noResults {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            color: #fbbf24;
+            background: #1e293b;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
         .github-section {
             text-align: center;
-            padding: 35px 15px;
             background: #1e293b;
-            border-radius: 13px;
+            padding: 35px 15px;
+            border-radius: 12px;
+            margin-top: 45px;
         }
 
         .github-section p {
@@ -118,8 +184,8 @@
         .github-btn {
             display: inline-block;
             background: #2563eb;
-            color: white;
             padding: 12px 22px;
+            color: white;
             text-decoration: none;
             border-radius: 7px;
         }
@@ -128,7 +194,12 @@
             text-align: center;
             padding: 25px;
             color: #94a3b8;
-            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
     </style>
 </head>
@@ -136,154 +207,166 @@
 <body>
 
 <header>
-    <h1>My Web Development Journey</h1>
-    <p>Learning, Building and Growing Every Day 🚀</p>
+    <h1>My Web Development Journey 🚀</h1>
+    <p>Learning, Building and Growing Every Day</p>
 </header>
 
 <main class="container">
 
-    <!-- HTML Projects -->
-    <h2 class="section-title">HTML Projects & Lessons</h2>
+    <!-- Project Statistics -->
+    <div class="stats">
+        <div class="stat-card">
+            <h2 id="totalCount">0</h2>
+            <p>Total Projects</p>
+        </div>
 
-    <div class="project-grid">
+        <div class="stat-card">
+            <h2 id="htmlCount">0</h2>
+            <p>HTML Projects</p>
+        </div>
 
-        <div class="project-card">
+        <div class="stat-card">
+            <h2 id="cssCount">0</h2>
+            <p>CSS Projects</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="jsCount">0</h2>
+            <p>JavaScript Projects</p>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <input
+        type="search"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search your projects..."
+    >
+
+    <!-- Category Filters -->
+    <div class="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="HTML">HTML</button>
+        <button class="filter-btn" data-category="CSS">CSS</button>
+        <button class="filter-btn" data-category="JavaScript">JavaScript</button>
+    </div>
+
+    <!-- Projects -->
+    <div class="project-grid" id="projectGrid">
+
+        <div class="project-card" data-category="HTML">
             <span class="tag">HTML</span>
             <h3>HTML Introduction</h3>
             <p>Learn the fundamentals of HTML.</p>
-            <a class="project-link"
-               href="HTML/01-introduction.html">Open Project →</a>
+            <a class="project-link" href="HTML/01-introduction.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="HTML">
             <span class="tag">HTML</span>
             <h3>HTML Forms</h3>
             <p>Practice forms and input fields.</p>
-            <a class="project-link"
-               href="HTML/08-html-forms-and-input-fields.html">Open Project →</a>
+            <a class="project-link" href="HTML/08-html-forms-and-input-fields.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="HTML">
             <span class="tag">HTML</span>
             <h3>Semantic HTML</h3>
             <p>Understand semantic page structure.</p>
-            <a class="project-link"
-               href="HTML/10-semantic-html.html">Open Project →</a>
+            <a class="project-link" href="HTML/10-semantic-html.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="HTML">
             <span class="tag">HTML</span>
             <h3>HTML Tables</h3>
             <p>Practice creating HTML tables.</p>
-            <a class="project-link"
-               href="HTML/07-html-tables.html">Open Project →</a>
+            <a class="project-link" href="HTML/07-html-tables.html">Open Project →</a>
         </div>
 
-    </div>
-
-    <!-- CSS Projects -->
-    <h2 class="section-title">CSS Projects</h2>
-
-    <div class="project-grid">
-
-        <div class="project-card">
-            <span class="tag">HTML + CSS</span>
+        <div class="project-card" data-category="CSS">
+            <span class="tag">CSS</span>
             <h3>Personal Portfolio</h3>
             <p>A responsive personal portfolio website.</p>
-            <a class="project-link"
-               href="CSS/01-personal-portfolio/">Open Portfolio →</a>
+            <a class="project-link" href="CSS/01-personal-portfolio/">Open Portfolio →</a>
         </div>
 
-    </div>
-
-    <!-- JavaScript Projects -->
-    <h2 class="section-title">JavaScript Projects</h2>
-
-    <div class="project-grid">
-
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>Student Marks Analyzer</h3>
             <p>Analyze student marks using JavaScript.</p>
-            <a class="project-link"
-               href="JavaScript/09-student-marks-analyzer/">Open Project →</a>
+            <a class="project-link" href="JavaScript/09-student-marks-analyzer/">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>To-Do List</h3>
             <p>Manage tasks with localStorage.</p>
-            <a class="project-link"
-               href="JavaScript/11-todo-list-project/">Open Project →</a>
+            <a class="project-link" href="JavaScript/11-todo-list-project/">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>Fetch API User Directory</h3>
             <p>Fetch and display users from an API.</p>
-            <a class="project-link"
-               href="JavaScript/14-fetch-api-user-directory.html">Open Project →</a>
+            <a class="project-link" href="JavaScript/14-fetch-api-user-directory.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>Promise Data Loader</h3>
             <p>Practice JavaScript Promises.</p>
-            <a class="project-link"
-               href="JavaScript/15-promise-data-loader.html">Open Project →</a>
+            <a class="project-link" href="JavaScript/15-promise-data-loader.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>Student Profile Dashboard</h3>
             <p>Practice modern JavaScript features.</p>
-            <a class="project-link"
-               href="JavaScript/17-es6-student-profile-dashboard.html">Open Project →</a>
+            <a class="project-link" href="JavaScript/17-es6-student-profile-dashboard.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>Smart Student Manager</h3>
             <p>Manage student information.</p>
-            <a class="project-link"
-               href="JavaScript/18-es6-smart-student-manager.html">Open Project →</a>
+            <a class="project-link" href="JavaScript/18-es6-smart-student-manager.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>Hoisting Playground</h3>
             <p>Understand JavaScript hoisting.</p>
-            <a class="project-link"
-               href="JavaScript/19-javascript-hoisting-playground.html">Open Project →</a>
+            <a class="project-link" href="JavaScript/19-javascript-hoisting-playground.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
-            <h3>Scope & Call Stack</h3>
+            <h3>Scope and Call Stack</h3>
             <p>Explore scope and function execution.</p>
-            <a class="project-link"
-               href="JavaScript/20-javascript-scope-callstack-visualizer.html">Open Project →</a>
+            <a class="project-link" href="JavaScript/20-javascript-scope-callstack-visualizer.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript</span>
             <h3>Event Loop Visualizer</h3>
-            <p>Understand microtasks and macrotasks.</p>
-            <a class="project-link"
-               href="JavaScript/21-javascript-event-loop-visualizer.html">Open Project →</a>
+            <p>Understand the JavaScript event loop.</p>
+            <a class="project-link" href="JavaScript/21-javascript-event-loop-visualizer.html">Open Project →</a>
         </div>
 
-        <div class="project-card">
+        <div class="project-card" data-category="JavaScript">
             <span class="tag">JavaScript Modules</span>
             <h3>Modules Calculator</h3>
-            <p>Calculator built with import and export.</p>
-            <a class="project-link"
-               href="JavaScript/23-javascript-modules-calculator/">Open Project →</a>
+            <p>Calculator built using import and export.</p>
+            <a class="project-link" href="JavaScript/23-javascript-modules-calculator/">Open Project →</a>
         </div>
 
     </div>
 
-    <!-- GitHub -->
+    <div id="noResults">
+        <h3>No projects found!</h3>
+        <p>Try another search or category.</p>
+    </div>
+
     <div class="github-section">
         <h2>Explore My GitHub</h2>
         <p>Check out my source code and development journey.</p>
@@ -298,8 +381,74 @@
 </main>
 
 <footer>
-    <p>Made with ❤️ by Deepanshu | Web Development Journey</p>
+    Made with ❤️ | My Web Development Journey
 </footer>
+
+<script>
+    const cards = document.querySelectorAll(".project-card");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const noResults = document.getElementById("noResults");
+
+    let activeCategory = "all";
+
+    // Calculate total projects
+    document.getElementById("totalCount").textContent = cards.length;
+
+    document.getElementById("htmlCount").textContent =
+        document.querySelectorAll('[data-category="HTML"]').length;
+
+    document.getElementById("cssCount").textContent =
+        document.querySelectorAll('[data-category="CSS"]').length;
+
+    document.getElementById("jsCount").textContent =
+        document.querySelectorAll('[data-category="JavaScript"]').length;
+
+    // Filter and search projects
+    function filterProjects() {
+        const searchText = searchInput.value.toLowerCase().trim();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const category = card.dataset.category;
+            const text = card.textContent.toLowerCase();
+
+            const matchesCategory =
+                activeCategory === "all" ||
+                category === activeCategory;
+
+            const matchesSearch = text.includes(searchText);
+
+            if (matchesCategory && matchesSearch) {
+                card.style.display = "block";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    // Search event
+    searchInput.addEventListener("input", filterProjects);
+
+    // Category filter event
+    filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            activeCategory = button.dataset.category;
+
+            filterProjects();
+        });
+    });
+</script>
 
 </body>
 </html>

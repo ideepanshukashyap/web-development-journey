@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Objects</title>
+</head>
+<body>
+
+    <h1>JavaScript Objects - Practical</h1>
+
+    <h2>Student Information</h2>
+    <p id="output"></p>
+
+    <script>
+        // 1. Creating an Object
+        let student = {
+            name: "Rahul",
+            age: 21,
+            course: "Web Development",
+            marks: 85,
+
+            // 2. Object Method
+            introduce() {
+                return "Hello, my name is " + this.name;
+            },
+
+            // 3. Nested Object
+            address: {
+                city: "Prayagraj",
+                state: "Uttar Pradesh"
+            }
+        };
+
+        // 4. Accessing Properties
+        console.log("Name:", student.name);
+        console.log("Age:", student["age"]);
+        console.log("Marks:", student.marks);
+
+        // 5. Updating Properties
+        student.age = 22;
+        student.marks = 90;
+
+        console.log("Updated Student:", student);
+
+        // 6. Adding New Property
+        student.email = "rahul@example.com";
+
+        console.log("After Adding Email:", student);
+
+        // 7. Deleting Property
+        delete student.email;
+
+        console.log("After Deleting Email:", student);
+
+        // 8. Calling Object Method
+        console.log(student.introduce());
+
+        // 9. Accessing Nested Object
+        console.log("City:", student.address.city);
+        console.log("State:", student.address.state);
+
+        // 10. Object Destructuring
+        let { name, age, marks } = student;
+
+        console.log("Destructured Name:", name);
+        console.log("Destructured Age:", age);
+        console.log("Destructured Marks:", marks);
+
+        // 11. Object.keys()
+        console.log("Object Keys:", Object.keys(student));
+
+        // 12. Object.values()
+        console.log("Object Values:", Object.values(student));
+
+        // 13. Object.entries()
+        console.log("Object Entries:", Object.entries(student));
+
+        // 14. Display on Webpage
+        document.getElementById("output").innerHTML = `
+            Name: ${student.name}<br>
+            Age: ${student.age}<br>
+            Course: ${student.course}<br>
+            Marks: ${student.marks}<br>
+            City: ${student.address.city}<br>
+            Introduction: ${student.introduce()}
+        `;
+    </script>
+
+</body>
+</html>

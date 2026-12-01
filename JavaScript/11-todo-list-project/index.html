@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do List</title>
+    <title>To-Do List with LocalStorage</title>
 
     <style>
         * {
@@ -37,7 +37,7 @@
             gap: 10px;
         }
 
-        input {
+        input[type="text"] {
             flex: 1;
             min-width: 0;
             padding: 12px;
@@ -102,6 +102,12 @@
             text-align: center;
             color: #94a3b8;
         }
+
+        .storage-message {
+            text-align: center;
+            color: green;
+            font-size: 13px;
+        }
     </style>
 </head>
 
@@ -131,9 +137,14 @@
             Clear Completed Tasks
         </button>
 
+        <p class="storage-message">
+            Your tasks are saved in browser storage.
+        </p>
+
     </div>
 
     <script>
+
         // 1. Select HTML Elements
         const taskInput = document.getElementById("taskInput");
         const addBtn = document.getElementById("addBtn");
@@ -142,11 +153,26 @@
         const emptyMessage = document.getElementById("emptyMessage");
         const clearBtn = document.getElementById("clearBtn");
 
-        // 2. Create Empty Array
+        // 2. Load Tasks from localStorage
         let tasks = [];
 
-        // 3. Add Task Function
+        try {
+            let savedTasks = localStorage.getItem("myTasks");
+            let parsedTasks = savedTasks ? JSON.parse(savedTasks) : [];
+
+            tasks = Array.isArray(parsedTasks) ? parsedTasks : [];
+        } catch (error) {
+            console.error("Unable to load saved tasks:", error);
+        }
+
+        // 3. Save Tasks to localStorage
+        function saveTasks() {
+            localStorage.setItem("myTasks", JSON.stringify(tasks));
+        }
+
+        // 4. Add Task Function
         function addTask() {
+
             let taskName = taskInput.value.trim();
 
             if (taskName === "") {
@@ -161,16 +187,21 @@
             };
 
             tasks.push(task);
+
+            saveTasks();
+
             taskInput.value = "";
 
             displayTasks();
         }
 
-        // 4. Display Tasks Function
+        // 5. Display Tasks Function
         function displayTasks() {
+
             taskList.innerHTML = "";
 
             tasks.forEach(function(task) {
+
                 let li = document.createElement("li");
 
                 if (task.completed) {
@@ -179,6 +210,7 @@
 
                 // Checkbox
                 let checkbox = document.createElement("input");
+
                 checkbox.type = "checkbox";
                 checkbox.checked = task.completed;
 
@@ -188,10 +220,12 @@
 
                 // Task Name
                 let span = document.createElement("span");
+
                 span.textContent = task.name;
 
                 // Delete Button
                 let deleteBtn = document.createElement("button");
+
                 deleteBtn.textContent = "Delete";
                 deleteBtn.className = "delete-btn";
 
@@ -200,15 +234,19 @@
                 });
 
                 li.append(checkbox, span, deleteBtn);
+
                 taskList.appendChild(li);
+
             });
 
             updateCount();
         }
 
-        // 5. Update Task Status
+        // 6. Update Task Status
         function toggleTask(id) {
+
             tasks = tasks.map(function(task) {
+
                 if (task.id === id) {
                     return {
                         ...task,
@@ -219,20 +257,26 @@
                 return task;
             });
 
+            saveTasks();
+
             displayTasks();
         }
 
-        // 6. Delete Task
+        // 7. Delete Task
         function deleteTask(id) {
+
             tasks = tasks.filter(function(task) {
                 return task.id !== id;
             });
 
+            saveTasks();
+
             displayTasks();
         }
 
-        // 7. Update Task Count
+        // 8. Update Task Count
         function updateCount() {
+
             let total = tasks.length;
 
             let completed = tasks.filter(function(task) {
@@ -247,30 +291,36 @@
                 total === 0 ? "block" : "none";
         }
 
-        // 8. Clear Completed Tasks
+        // 9. Clear Completed Tasks
         function clearCompleted() {
+
             tasks = tasks.filter(function(task) {
                 return !task.completed;
             });
 
+            saveTasks();
+
             displayTasks();
         }
 
-        // 9. Add Button Click Event
+        // 10. Add Button Click Event
         addBtn.addEventListener("click", addTask);
 
-        // 10. Enter Key Event
+        // 11. Enter Key Event
         taskInput.addEventListener("keydown", function(event) {
+
             if (event.key === "Enter") {
                 addTask();
             }
+
         });
 
-        // 11. Clear Button Event
+        // 12. Clear Button Event
         clearBtn.addEventListener("click", clearCompleted);
 
-        // Initial Display
+        // 13. Initial Display
         displayTasks();
+
     </script>
 
 </body>

@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Analyzer</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: #eff6ff;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            color: #475569;
+            font-size: 15px;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #message, #resultMessage {
+            text-align: center;
+            color: #475569;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px;
+            }
+
+            th, td {
+                padding: 8px 4px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Marks Analyzer</h1>
+    <p id="message">Student performance dashboard</p>
+
+    <div class="summary">
+        <div class="card">
+            <h3>Total Marks</h3>
+            <p id="total">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Marks</h3>
+            <p id="average">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Highest Marks</h3>
+            <p id="highest">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Lowest Marks</h3>
+            <p id="lowest">0</p>
+        </div>
+    </div>
+
+    <h2>Student Results</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Marks</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="studentList"></tbody>
+    </table>
+
+    <div class="buttons">
+        <button onclick="showAll()">All Students</button>
+        <button onclick="showPassed()">Passed Students</button>
+        <button onclick="showFailed()">Failed Students</button>
+        <button onclick="showTopper()">Topper</button>
+    </div>
+
+    <p id="resultMessage"></p>
+
+</div>
+
+<script>
+    // 1. Student Array
+    let students = [
+        { name: "Rahul", marks: 85 },
+        { name: "Aman", marks: 45 },
+        { name: "Priya", marks: 92 },
+        { name: "Rohit", marks: 35 },
+        { name: "Sneha", marks: 76 }
+    ];
+
+    // 2. Calculate Total using reduce()
+    let total = students.reduce((sum, student) => {
+        return sum + student.marks;
+    }, 0);
+
+    // 3. Calculate Average
+    let average = total / students.length;
+
+    // 4. Find Highest Marks
+    let highest = students.reduce((max, student) => {
+        return student.marks > max ? student.marks : max;
+    }, 0);
+
+    // 5. Find Lowest Marks
+    let lowest = students.reduce((min, student) => {
+        return student.marks < min ? student.marks : min;
+    }, 100);
+
+    // 6. Display Summary
+    document.getElementById("total").innerText = total;
+    document.getElementById("average").innerText =
+        average.toFixed(2);
+    document.getElementById("highest").innerText = highest;
+    document.getElementById("lowest").innerText = lowest;
+
+    // 7. Display Students using forEach()
+    function displayStudents(studentArray) {
+        let output = "";
+
+        studentArray.forEach((student) => {
+            let status = student.marks >= 40 ? "Pass" : "Fail";
+            let className = student.marks >= 40 ? "pass" : "fail";
+
+            output += `
+                <tr>
+                    <td>${student.name}</td>
+                    <td>${student.marks}</td>
+                    <td class="${className}">${status}</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("studentList").innerHTML = output;
+    }
+
+    // 8. Filter Passed Students
+    function showPassed() {
+        let passed = students.filter((student) => {
+            return student.marks >= 40;
+        });
+
+        displayStudents(passed);
+        document.getElementById("resultMessage").innerText =
+            "Passed Students: " + passed.length;
+    }
+
+    // 9. Filter Failed Students
+    function showFailed() {
+        let failed = students.filter((student) => {
+            return student.marks < 40;
+        });
+
+        displayStudents(failed);
+        document.getElementById("resultMessage").innerText =
+            "Failed Students: " + failed.length;
+    }
+
+    // 10. Find Topper
+    function showTopper() {
+        let topper = students.find((student) => {
+            return student.marks === highest;
+        });
+
+        displayStudents([topper]);
+        document.getElementById("resultMessage").innerText =
+            "Topper: " + topper.name;
+    }
+
+    // 11. Show All Students
+    function showAll() {
+        displayStudents(students);
+        document.getElementById("resultMessage").innerText =
+            "Showing All Students";
+    }
+
+    // Initial display
+    displayStudents(students);
+
+    // 12. Check whether anyone passed
+    let anyonePassed = students.some((student) => {
+        return student.marks >= 40;
+    });
+
+    console.log("Anyone Passed?", anyonePassed);
+
+    // 13. Check whether everyone passed
+    let everyonePassed = students.every((student) => {
+        return student.marks >= 40;
+    });
+
+    console.log("Everyone Passed?", everyonePassed);
+
+    // 14. Convert marks into a new array using map()
+    let allMarks = students.map((student) => {
+        return student.marks;
+    });
+
+    console.log("All Marks:", allMarks);
+</script>
+
+</body>
+</html>

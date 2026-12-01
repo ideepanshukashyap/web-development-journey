@@ -242,6 +242,41 @@ body.light-mode .project-card p {
 body.light-mode .section-title {
     color: #2563eb;
 }
+        /* Light Mode - Remaining Elements */
+
+body.light-mode header h1 {
+    color: white;
+}
+
+body.light-mode .search-box {
+    background: white;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+body.light-mode .search-box::placeholder {
+    color: #64748b;
+}
+
+body.light-mode .filter-btn {
+    background: white;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+body.light-mode .filter-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+body.light-mode .control-btn {
+    background: #1e293b;
+    color: white;
+}
+
+body.light-mode .stat-card p {
+    color: #475569;
+}
     </style>
 </head>
 
@@ -292,6 +327,11 @@ body.light-mode .section-title {
     <button id="themeToggle" class="control-btn">
         ☀️ Light Mode
     </button>
+            <select id="sortSelect" class="control-btn">
+    <option value="default">Default Order</option>
+    <option value="asc">Name: A to Z</option>
+    <option value="desc">Name: Z to A</option>
+</select>
 
 </div>
         <button class="filter-btn active" data-category="all">All</button>
@@ -511,6 +551,75 @@ themeToggle.addEventListener("click", function () {
     }
 
 });
+    // Project Sorting Feature
+
+const dashboardSortSelect = document.getElementById("sortSelect");
+
+const dashboardProjectGrid = document.getElementById("projectGrid");
+
+const originalProjectOrder = Array.from(
+    dashboardProjectGrid.querySelectorAll(".project-card")
+);
+
+dashboardSortSelect.addEventListener("change", function () {
+
+    let sortedCards = [...originalProjectOrder];
+
+    if (this.value === "asc") {
+        sortedCards.sort((a, b) =>
+            a.querySelector("h3").textContent.localeCompare(
+                b.querySelector("h3").textContent
+            )
+        );
+    }
+
+    else if (this.value === "desc") {
+        sortedCards.sort((a, b) =>
+            b.querySelector("h3").textContent.localeCompare(
+                a.querySelector("h3").textContent
+            )
+        );
+    }
+
+    sortedCards.forEach(card => {
+        dashboardProjectGrid.appendChild(card);
+    });
+
+    filterProjects();
+
+});
+    // Dynamic Project Counters
+
+const projectCards = document.querySelectorAll(".project-card");
+
+const totalCount = document.getElementById("totalCount");
+const htmlCount = document.getElementById("htmlCount");
+const cssCount = document.getElementById("cssCount");
+const jsCount = document.getElementById("jsCount");
+
+let total = projectCards.length;
+let html = 0;
+let css = 0;
+let javascript = 0;
+
+projectCards.forEach((card) => {
+    const category = card.dataset.category;
+
+    if (category === "HTML") {
+        html++;
+    } 
+    else if (category === "CSS") {
+        css++;
+    } 
+    else if (category === "JavaScript") {
+        javascript++;
+    }
+});
+
+totalCount.textContent = total;
+htmlCount.textContent = html;
+cssCount.textContent = css;
+jsCount.textContent = javascript;
 </script>
 
 </body>

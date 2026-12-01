@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 11px 15px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #eff6ff;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+
+        li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        li.completed span {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .clear-btn {
+            background: #475569;
+            margin-top: 10px;
+        }
+
+        #taskCount {
+            text-align: center;
+            color: #64748b;
+        }
+
+        #emptyMessage {
+            text-align: center;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My To-Do List</h1>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter your task..."
+            >
+
+            <button id="addBtn">Add Task</button>
+        </div>
+
+        <p id="taskCount">Total Tasks: 0</p>
+
+        <ul id="taskList"></ul>
+
+        <p id="emptyMessage">No tasks added yet!</p>
+
+        <button class="clear-btn" id="clearBtn">
+            Clear Completed Tasks
+        </button>
+
+    </div>
+
+    <script>
+        // 1. Select HTML Elements
+        const taskInput = document.getElementById("taskInput");
+        const addBtn = document.getElementById("addBtn");
+        const taskList = document.getElementById("taskList");
+        const taskCount = document.getElementById("taskCount");
+        const emptyMessage = document.getElementById("emptyMessage");
+        const clearBtn = document.getElementById("clearBtn");
+
+        // 2. Create Empty Array
+        let tasks = [];
+
+        // 3. Add Task Function
+        function addTask() {
+            let taskName = taskInput.value.trim();
+
+            if (taskName === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let task = {
+                id: Date.now(),
+                name: taskName,
+                completed: false
+            };
+
+            tasks.push(task);
+            taskInput.value = "";
+
+            displayTasks();
+        }
+
+        // 4. Display Tasks Function
+        function displayTasks() {
+            taskList.innerHTML = "";
+
+            tasks.forEach(function(task) {
+                let li = document.createElement("li");
+
+                if (task.completed) {
+                    li.classList.add("completed");
+                }
+
+                // Checkbox
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = task.completed;
+
+                checkbox.addEventListener("change", function() {
+                    toggleTask(task.id);
+                });
+
+                // Task Name
+                let span = document.createElement("span");
+                span.textContent = task.name;
+
+                // Delete Button
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.className = "delete-btn";
+
+                deleteBtn.addEventListener("click", function() {
+                    deleteTask(task.id);
+                });
+
+                li.append(checkbox, span, deleteBtn);
+                taskList.appendChild(li);
+            });
+
+            updateCount();
+        }
+
+        // 5. Update Task Status
+        function toggleTask(id) {
+            tasks = tasks.map(function(task) {
+                if (task.id === id) {
+                    return {
+                        ...task,
+                        completed: !task.completed
+                    };
+                }
+
+                return task;
+            });
+
+            displayTasks();
+        }
+
+        // 6. Delete Task
+        function deleteTask(id) {
+            tasks = tasks.filter(function(task) {
+                return task.id !== id;
+            });
+
+            displayTasks();
+        }
+
+        // 7. Update Task Count
+        function updateCount() {
+            let total = tasks.length;
+
+            let completed = tasks.filter(function(task) {
+                return task.completed;
+            }).length;
+
+            taskCount.textContent =
+                "Total Tasks: " + total +
+                " | Completed: " + completed;
+
+            emptyMessage.style.display =
+                total === 0 ? "block" : "none";
+        }
+
+        // 8. Clear Completed Tasks
+        function clearCompleted() {
+            tasks = tasks.filter(function(task) {
+                return !task.completed;
+            });
+
+            displayTasks();
+        }
+
+        // 9. Add Button Click Event
+        addBtn.addEventListener("click", addTask);
+
+        // 10. Enter Key Event
+        taskInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+
+        // 11. Clear Button Event
+        clearBtn.addEventListener("click", clearCompleted);
+
+        // Initial Display
+        displayTasks();
+    </script>
+
+</body>
+</html>

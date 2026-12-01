@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Loops</title>
+</head>
+<body>
+
+    <h1>JavaScript Topic 6: Loops</h1>
+
+    <h2>1. For Loop</h2>
+    <pre id="output1"></pre>
+
+    <h2>2. While Loop</h2>
+    <pre id="output2"></pre>
+
+    <h2>3. Do While Loop</h2>
+    <pre id="output3"></pre>
+
+    <h2>4. For Of Loop</h2>
+    <pre id="output4"></pre>
+
+    <h2>5. For In Loop</h2>
+    <pre id="output5"></pre>
+
+    <h2>6. Break Statement</h2>
+    <pre id="output6"></pre>
+
+    <h2>7. Continue Statement</h2>
+    <pre id="output7"></pre>
+
+    <h2>8. Multiplication Table</h2>
+    <pre id="output8"></pre>
+
+    <script>
+
+        // 1. For Loop
+        let result1 = "";
+
+        for (let i = 1; i <= 5; i++) {
+            result1 += i + "\n";
+        }
+
+        document.getElementById("output1").textContent = result1;
+
+
+        // 2. While Loop
+        let i = 1;
+        let result2 = "";
+
+        while (i <= 5) {
+            result2 += i + "\n";
+            i++;
+        }
+
+        document.getElementById("output2").textContent = result2;
+
+
+        // 3. Do While Loop
+        let j = 1;
+        let result3 = "";
+
+        do {
+            result3 += j + "\n";
+            j++;
+        } while (j <= 5);
+
+        document.getElementById("output3").textContent = result3;
+
+
+        // 4. For Of Loop
+        let fruits = ["Apple", "Mango", "Banana"];
+        let result4 = "";
+
+        for (let fruit of fruits) {
+            result4 += fruit + "\n";
+        }
+
+        document.getElementById("output4").textContent = result4;
+
+
+        // 5. For In Loop
+        let student = {
+            name: "Deepanshu",
+            age: 20,
+            course: "BCA"
+        };
+
+        let result5 = "";
+
+        for (let key in student) {
+            result5 += key + ": " + student[key] + "\n";
+        }
+
+        document.getElementById("output5").textContent = result5;
+
+
+        // 6. Break Statement
+        let result6 = "";
+
+        for (let k = 1; k <= 5; k++) {
+            if (k === 3) {
+                break;
+            }
+
+            result6 += k + "\n";
+        }
+
+        document.getElementById("output6").textContent = result6;
+
+
+        // 7. Continue Statement
+        let result7 = "";
+
+        for (let m = 1; m <= 5; m++) {
+            if (m === 3) {
+                continue;
+            }
+
+            result7 += m + "\n";
+        }
+
+        document.getElementById("output7").textContent = result7;
+
+
+        // 8. Multiplication Table
+        let number = 5;
+        let result8 = "";
+
+        for (let n = 1; n <= 10; n++) {
+            result8 += number + " x " + n + " = "
+                    + (number * n) + "\n";
+        }
+
+        document.getElementById("output8").textContent = result8;
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .profile {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000010;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 35px;
+            margin: 0 auto 15px;
+        }
+
+        h2 {
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+
+        .info, .section {
+            margin-top: 22px;
+        }
+
+        .info p {
+            margin: 12px 0;
+            color: #475569;
+        }
+
+        h3 {
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .subject {
+            display: flex;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 7px;
+            color: #334155;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Student Profile Dashboard</h1>
+
+        <div class="profile" id="profile"></div>
+    </div>
+
+    <script>
+
+        // Student object
+        const student = {
+            name: "Deepanshu Kashyap",
+            age: 22,
+            course: "Full Stack Development",
+
+            address: {
+                city: "Prayagraj",
+                state: "Uttar Pradesh"
+            },
+
+            skills: [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Python"
+            ],
+
+            subjects: [
+                { name: "HTML", marks: 85 },
+                { name: "CSS", marks: 90 },
+                { name: "JavaScript", marks: 80 }
+            ]
+        };
+
+        // Object destructuring
+        const {
+            name,
+            age,
+            course,
+            address: { city, state },
+            skills,
+            subjects
+        } = student;
+
+        // Array destructuring
+        const [firstSkill, secondSkill, ...otherSkills] = skills;
+
+        // Arrow function
+        const createSkill = skill =>
+            `<span class="skill">${skill}</span>`;
+
+        // Display profile
+        const displayProfile = () => {
+
+            const profile = document.getElementById("profile");
+
+            profile.innerHTML = `
+                <div class="profile-header">
+                    <div class="avatar">D</div>
+                    <h2>${name}</h2>
+                    <p>${course}</p>
+                </div>
+
+                <div class="info">
+                    <h3>Personal Information</h3>
+
+                    <p><strong>Age:</strong> ${age}</p>
+                    <p><strong>City:</strong> ${city}</p>
+                    <p><strong>State:</strong> ${state}</p>
+                </div>
+
+                <div class="section">
+                    <h3>Skills</h3>
+
+                    <div class="skills">
+                        ${createSkill(firstSkill)}
+                        ${createSkill(secondSkill)}
+                        ${otherSkills.map(createSkill).join("")}
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Subject Marks</h3>
+
+                    ${subjects.map(({ name, marks }) => `
+                        <div class="subject">
+                            <span>${name}</span>
+                            <span class="score">${marks}/100</span>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+        };
+
+        // Run application
+        displayProfile();
+
+    </script>
+
+</body>
+</html>

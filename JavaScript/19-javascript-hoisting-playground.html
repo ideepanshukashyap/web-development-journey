@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Hoisting Playground</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px 15px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h2 {
+            margin-bottom: 12px;
+            color: #2563eb;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            margin: 5px 5px 5px 0;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .output {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            min-height: 55px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        .note {
+            color: #64748b;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 500px) {
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Hoisting Playground</h1>
+
+    <p class="subtitle">
+        Explore var, let, const and function hoisting
+    </p>
+
+    <div class="card">
+        <h2>1. var Hoisting</h2>
+
+        <p>Variable ko declaration se pehle access karna.</p>
+
+        <button onclick="testVar()">Run var Example</button>
+
+        <div class="output" id="varOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. let Hoisting</h2>
+
+        <p>let declaration se pehle access karne par error aata hai.</p>
+
+        <button onclick="testLet()">Run let Example</button>
+
+        <div class="output" id="letOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>3. const Hoisting</h2>
+
+        <p>const bhi Temporal Dead Zone mein rehta hai.</p>
+
+        <button onclick="testConst()">Run const Example</button>
+
+        <div class="output" id="constOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>4. Function Hoisting</h2>
+
+        <p>Function declaration ko pehle call kar sakte hain.</p>
+
+        <button onclick="testFunction()">Run Function Example</button>
+
+        <div class="output" id="functionOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>5. Function Expression</h2>
+
+        <p>var function expression ko pehle call karne par TypeError aata hai.</p>
+
+        <button onclick="testExpression()">Run Expression Example</button>
+
+        <div class="output" id="expressionOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>6. Hoisting Quiz</h2>
+
+        <p>What is the output of this code?</p>
+
+        <pre class="output">console.log(x);
+var x = 10;</pre>
+
+        <button onclick="checkAnswer('undefined')">
+            undefined
+        </button>
+
+        <button onclick="checkAnswer('10')">
+            10
+        </button>
+
+        <button onclick="checkAnswer('error')">
+            Error
+        </button>
+
+        <div class="output" id="quizOutput">
+            Select your answer.
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    // 1. var hoisting
+    function testVar() {
+
+        var message = "undefined";
+
+        document.getElementById("varOutput").textContent =
+            "Before declaration: " + message +
+            "\nAfter assignment: Deepanshu";
+    }
+
+    // 2. let hoisting
+    function testLet() {
+
+        try {
+            console.log(age);
+            let age = 22;
+        } catch (error) {
+
+            document.getElementById("letOutput").textContent =
+                error.name + ": " + error.message;
+        }
+    }
+
+    // 3. const hoisting
+    function testConst() {
+
+        try {
+            console.log(city);
+            const city = "Prayagraj";
+        } catch (error) {
+
+            document.getElementById("constOutput").textContent =
+                error.name + ": " + error.message;
+        }
+    }
+
+    // 4. Function declaration hoisting
+    function testFunction() {
+
+        function greet() {
+            return "Hello JavaScript!";
+        }
+
+        document.getElementById("functionOutput").textContent =
+            greet();
+    }
+
+    // 5. Function expression
+    function testExpression() {
+
+        try {
+            sayHello();
+
+            var sayHello = function() {
+                return "Hello!";
+            };
+
+        } catch (error) {
+
+            document.getElementById("expressionOutput").textContent =
+                error.name + ": " + error.message;
+        }
+    }
+
+    // 6. Quiz
+    function checkAnswer(answer) {
+
+        const output = document.getElementById("quizOutput");
+
+        if (answer === "undefined") {
+            output.textContent = "Correct! Great job.";
+            output.style.color = "#4ade80";
+        } else {
+            output.textContent = "Incorrect! Try again.";
+            output.style.color = "#f87171";
+        }
+    }
+
+</script>
+
+</body>
+</html>

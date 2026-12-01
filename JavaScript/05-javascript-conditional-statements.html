@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Conditional Statements</title>
+</head>
+<body>
+
+    <h1>JavaScript Topic 5: Conditional Statements</h1>
+
+    <h2>1. If Statement</h2>
+    <pre id="output1"></pre>
+
+    <h2>2. If Else Statement</h2>
+    <pre id="output2"></pre>
+
+    <h2>3. Else If Statement</h2>
+    <pre id="output3"></pre>
+
+    <h2>4. Nested If Statement</h2>
+    <pre id="output4"></pre>
+
+    <h2>5. Switch Statement</h2>
+    <pre id="output5"></pre>
+
+    <script>
+        // 1. If Statement
+        let age = 20;
+        let result1 = "";
+
+        if (age >= 18) {
+            result1 = "You are eligible to vote";
+        }
+
+        document.getElementById("output1").textContent = result1;
+
+
+        // 2. If Else Statement
+        let number = 15;
+        let result2 = "";
+
+        if (number % 2 === 0) {
+            result2 = "Even Number";
+        } else {
+            result2 = "Odd Number";
+        }
+
+        document.getElementById("output2").textContent = result2;
+
+
+        // 3. Else If Statement
+        let marks = 75;
+        let result3 = "";
+
+        if (marks >= 90) {
+            result3 = "Grade A";
+        } else if (marks >= 70) {
+            result3 = "Grade B";
+        } else if (marks >= 50) {
+            result3 = "Grade C";
+        } else {
+            result3 = "Fail";
+        }
+
+        document.getElementById("output3").textContent = result3;
+
+
+        // 4. Nested If Statement
+        let drivingAge = 22;
+        let hasLicense = true;
+        let result4 = "";
+
+        if (drivingAge >= 18) {
+            if (hasLicense === true) {
+                result4 = "You can drive";
+            } else {
+                result4 = "You need a driving license";
+            }
+        } else {
+            result4 = "You are too young to drive";
+        }
+
+        document.getElementById("output4").textContent = result4;
+
+
+        // 5. Switch Statement
+        let day = 3;
+        let result5 = "";
+
+        switch (day) {
+            case 1:
+                result5 = "Monday";
+                break;
+
+            case 2:
+                result5 = "Tuesday";
+                break;
+
+            case 3:
+                result5 = "Wednesday";
+                break;
+
+            default:
+                result5 = "Invalid Day";
+        }
+
+        document.getElementById("output5").textContent = result5;
+
+    </script>
+
+</body>
+</html>

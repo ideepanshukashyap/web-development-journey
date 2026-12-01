@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Arrays</title>
+</head>
+<body>
+
+    <h1>JavaScript Arrays - Practical</h1>
+    <h2>Student Marks Manager</h2>
+
+    <p id="output"></p>
+
+    <script>
+        // Creating an array
+        let marks = [85, 90, 78, 95, 88];
+
+        // Display original array
+        console.log("Original Marks:", marks);
+
+        // Array length
+        console.log("Total Students:", marks.length);
+
+        // Access array elements
+        console.log("First Student Marks:", marks[0]);
+
+        // Update an element
+        marks[0] = 92;
+        console.log("Updated Marks:", marks);
+
+        // push() - Add at the end
+        marks.push(89);
+        console.log("After Push:", marks);
+
+        // pop() - Remove from the end
+        marks.pop();
+        console.log("After Pop:", marks);
+
+        // unshift() - Add at the beginning
+        marks.unshift(80);
+        console.log("After Unshift:", marks);
+
+        // shift() - Remove from the beginning
+        marks.shift();
+        console.log("After Shift:", marks);
+
+        // includes() - Check value
+        console.log("Includes 90?", marks.includes(90));
+
+        // indexOf() - Find index
+        console.log("Index of 95:", marks.indexOf(95));
+
+        // slice() - Copy selected elements
+        let selectedMarks = marks.slice(1, 3);
+        console.log("Slice Result:", selectedMarks);
+
+        // splice() - Add or remove elements
+        marks.splice(1, 1, 87);
+        console.log("After Splice:", marks);
+
+        // join() - Convert array into string
+        console.log("Joined Marks:", marks.join(", "));
+
+        // reverse() - Reverse array
+        let reversedMarks = [...marks].reverse();
+        console.log("Reversed Marks:", reversedMarks);
+
+        // Loop through array
+        let result = "";
+
+        for (let i = 0; i < marks.length; i++) {
+            result += "Student " + (i + 1) +
+                ": " + marks[i] + "<br>";
+        }
+
+        document.getElementById("output").innerHTML = result;
+    </script>
+
+</body>
+</html>

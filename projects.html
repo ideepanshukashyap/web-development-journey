@@ -201,6 +201,47 @@
                 grid-template-columns: repeat(2, 1fr);
             }
         }
+        /* Dashboard Theme Button */
+
+.dashboard-controls {
+    margin: 20px 0;
+    text-align: right;
+}
+
+.control-btn {
+    padding: 12px 20px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.control-btn:hover {
+    background: #334155;
+}
+        /* Light Mode Design */
+
+body.light-mode {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body.light-mode .stat-card,
+body.light-mode .project-card {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .project-card p {
+    color: #475569;
+}
+
+body.light-mode .section-title {
+    color: #2563eb;
+}
     </style>
 </head>
 
@@ -246,6 +287,13 @@
 
     <!-- Category Filters -->
     <div class="filters">
+        <div class="dashboard-controls">
+
+    <button id="themeToggle" class="control-btn">
+        ☀️ Light Mode
+    </button>
+
+</div>
         <button class="filter-btn active" data-category="all">All</button>
         <button class="filter-btn" data-category="HTML">HTML</button>
         <button class="filter-btn" data-category="CSS">CSS</button>
@@ -448,6 +496,21 @@
             filterProjects();
         });
     });
+    // Dark and Light Mode Toggle
+
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", function () {
+
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+        themeToggle.textContent = "🌙 Dark Mode";
+    } else {
+        themeToggle.textContent = "☀️ Light Mode";
+    }
+
+});
 </script>
 
 </body>

@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Event Loop Visualizer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .code {
+            background: #0f172a;
+            color: #4ade80;
+            padding: 18px;
+            border-radius: 8px;
+            line-height: 1.8;
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            margin: 8px 5px 0 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .visualizer {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .queue {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 15px;
+            min-height: 150px;
+        }
+
+        .queue h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        .item {
+            background: #dbeafe;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 7px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .output {
+            background: #0f172a;
+            color: #4ade80;
+            min-height: 100px;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+
+        .status {
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        .explanation {
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 500px) {
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>JavaScript Event Loop Visualizer</h1>
+
+    <p class="subtitle">
+        Understand Call Stack, Microtasks and Macrotasks
+    </p>
+
+    <!-- Code Example -->
+    <div class="card">
+        <h2>1. JavaScript Code</h2>
+
+        <pre class="code">console.log("Start");
+
+setTimeout(() => {
+    console.log("Timer");
+}, 0);
+
+Promise.resolve().then(() => {
+    console.log("Promise");
+});
+
+console.log("End");</pre>
+
+        <button id="runBtn" onclick="startSimulation()">
+            Run Simulation
+        </button>
+
+        <button id="resetBtn" onclick="resetSimulation()">
+            Reset
+        </button>
+
+        <p class="status" id="status">
+            Ready to start simulation.
+        </p>
+    </div>
+
+    <!-- Visualizer -->
+    <div class="card">
+
+        <h2>2. Event Loop Visualization</h2>
+
+        <div class="visualizer">
+
+            <div class="queue">
+                <h3>Call Stack</h3>
+                <div id="callStack">
+                    <p class="status">Empty</p>
+                </div>
+            </div>
+
+            <div class="queue">
+                <h3>Microtask Queue</h3>
+                <div id="microQueue">
+                    <p class="status">Empty</p>
+                </div>
+            </div>
+
+            <div class="queue">
+                <h3>Macrotask Queue</h3>
+                <div id="macroQueue">
+                    <p class="status">Empty</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Output -->
+    <div class="card">
+        <h2>3. Console Output</h2>
+
+        <div class="output" id="output">
+            Simulation output will appear here.
+        </div>
+    </div>
+
+    <!-- Explanation -->
+    <div class="card">
+        <h2>4. Execution Explanation</h2>
+
+        <p class="explanation" id="explanation">
+            Click Run Simulation to understand the execution order.
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+    let timers = [];
+
+    const callStack = document.getElementById("callStack");
+    const microQueue = document.getElementById("microQueue");
+    const macroQueue = document.getElementById("macroQueue");
+    const output = document.getElementById("output");
+    const status = document.getElementById("status");
+    const explanation = document.getElementById("explanation");
+    const runBtn = document.getElementById("runBtn");
+
+    function showItem(container, text) {
+        container.innerHTML = "";
+
+        const item = document.createElement("div");
+        item.className = "item";
+        item.textContent = text;
+
+        container.appendChild(item);
+    }
+
+    function showEmpty(container) {
+        container.innerHTML =
+            '<p class="status">Empty</p>';
+    }
+
+    function logMessage(message) {
+        if (output.textContent === "Simulation output will appear here.") {
+            output.textContent = "";
+        }
+
+        output.textContent += message + "\n";
+    }
+
+    function wait(ms) {
+        return new Promise(resolve => {
+            const timer = setTimeout(resolve, ms);
+            timers.push(timer);
+        });
+    }
+
+    async function startSimulation() {
+
+        resetSimulation();
+
+        runBtn.disabled = true;
+
+        status.textContent = "Simulation running...";
+
+        explanation.textContent =
+            "JavaScript synchronous code execute kar raha hai.";
+
+        // Start
+        showItem(callStack, "console.log('Start')");
+        logMessage("Start");
+
+        await wait(900);
+
+        // Timer scheduling
+        showItem(callStack, "setTimeout()");
+        showItem(macroQueue, "Timer Callback");
+
+        explanation.textContent =
+            "setTimeout callback schedule ho gaya hai. JavaScript next statement execute karega.";
+
+        await wait(900);
+
+        // Promise scheduling
+        showItem(callStack, "Promise.then()");
+        showItem(microQueue, "Promise Callback");
+
+        explanation.textContent =
+            "Promise callback Microtask Queue mein schedule hua hai.";
+
+        await wait(900);
+
+        // End
+        showItem(callStack, "console.log('End')");
+        logMessage("End");
+
+        await wait(900);
+
+        // Current synchronous execution complete
+        showEmpty(callStack);
+
+        explanation.textContent =
+            "Call Stack empty hai. Ab Event Loop pehle Microtask Queue process karega.";
+
+        await wait(900);
+
+        // Microtask
+        showItem(callStack, "Promise Callback");
+        showEmpty(microQueue);
+
+        logMessage("Promise");
+
+        explanation.textContent =
+            "Promise callback execute ho gaya. Microtask Queue empty hai.";
+
+        await wait(900);
+
+        showEmpty(callStack);
+
+        // Macrotask
+        showItem(callStack, "Timer Callback");
+        showEmpty(macroQueue);
+
+        logMessage("Timer");
+
+        explanation.textContent =
+            "Ab Timer Callback execute hua. Macrotask Queue process ho gayi.";
+
+        await wait(900);
+
+        showEmpty(callStack);
+
+        status.textContent = "Simulation completed!";
+
+        explanation.textContent =
+            "Execution order: Start → End → Promise → Timer. Microtasks next task se pehle execute hote hain.";
+
+        runBtn.disabled = false;
+    }
+
+    function resetSimulation() {
+
+        timers.forEach(timer => clearTimeout(timer));
+        timers = [];
+
+        callStack.innerHTML = '<p class="status">Empty</p>';
+        microQueue.innerHTML = '<p class="status">Empty</p>';
+        macroQueue.innerHTML = '<p class="status">Empty</p>';
+
+        output.textContent =
+            "Simulation output will appear here.";
+
+        status.textContent =
+            "Ready to start simulation.";
+
+        explanation.textContent =
+            "Click Run Simulation to understand the execution order.";
+
+        runBtn.disabled = false;
+    }
+
+</script>
+
+</body>
+</html>

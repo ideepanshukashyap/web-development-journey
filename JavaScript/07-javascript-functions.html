@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Functions</title>
+</head>
+<body>
+
+    <h1>JavaScript Functions</h1>
+
+    <h2>Calculator Results</h2>
+    <pre id="output"></pre>
+
+    <script>
+        // 1. Normal Function
+        function greet() {
+            return "Hello Deepanshu!";
+        }
+
+        // 2. Function with Parameters
+        function add(a, b) {
+            return a + b;
+        }
+
+        // 3. Subtraction Function
+        function subtract(a, b) {
+            return a - b;
+        }
+
+        // 4. Multiplication Function
+        function multiply(a, b) {
+            return a * b;
+        }
+
+        // 5. Division Function
+        function divide(a, b) {
+            if (b === 0) {
+                return "Cannot divide by zero";
+            }
+            return a / b;
+        }
+
+        // 6. Function Expression
+        const square = function(number) {
+            return number * number;
+        };
+
+        // 7. Arrow Function
+        const isEven = (number) => number % 2 === 0;
+
+        // 8. Default Parameter
+        function welcome(name = "Guest") {
+            return "Welcome " + name;
+        }
+
+        // Display Results
+        let result = "";
+
+        result += greet() + "\n";
+        result += "Addition: " + add(20, 10) + "\n";
+        result += "Subtraction: " + subtract(20, 10) + "\n";
+        result += "Multiplication: " + multiply(20, 10) + "\n";
+        result += "Division: " + divide(20, 10) + "\n";
+        result += "Square: " + square(5) + "\n";
+        result += "Is 10 Even? " + isEven(10) + "\n";
+        result += welcome("Deepanshu") + "\n";
+        result += welcome();
+
+        document.getElementById("output").textContent = result;
+    </script>
+
+</body>
+</html>

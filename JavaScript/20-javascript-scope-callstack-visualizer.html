@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope and Call Stack Visualizer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            margin: 5px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .scope-box {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 7px;
+        }
+
+        .output {
+            background: #0f172a;
+            color: #4ade80;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+            min-height: 55px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        .stack-item {
+            background: #dbeafe;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 7px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #93c5fd;
+        }
+
+        .empty {
+            color: #64748b;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .quiz-option {
+            display: block;
+            background: #f8fafc;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .quiz-option input {
+            margin-right: 8px;
+        }
+
+        #quizResult {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 500px) {
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Scope & Call Stack Visualizer</h1>
+
+    <p class="subtitle">
+        Learn JavaScript Scope and Execution Context practically.
+    </p>
+
+    <!-- Global Scope -->
+    <div class="card">
+        <h2>1. Global Scope</h2>
+
+        <div class="scope-box">
+            Global Variable: college = "ABC College"
+        </div>
+
+        <button onclick="showGlobal()">Access Global Variable</button>
+
+        <div class="output" id="globalOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <!-- Function Scope -->
+    <div class="card">
+        <h2>2. Function Scope</h2>
+
+        <p>
+            Function ke andar declare kiya gaya variable
+            function ke bahar accessible nahi hota.
+        </p>
+
+        <button onclick="showFunctionScope()">
+            Test Function Scope
+        </button>
+
+        <div class="output" id="functionOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <!-- Block Scope -->
+    <div class="card">
+        <h2>3. Block Scope</h2>
+
+        <p>
+            let aur const block ke bahar access nahi hote.
+        </p>
+
+        <button onclick="showBlockScope()">
+            Test Block Scope
+        </button>
+
+        <div class="output" id="blockOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <!-- Lexical Scope -->
+    <div class="card">
+        <h2>4. Lexical Scope</h2>
+
+        <p>
+            Inner function outer function ke variables access kar sakta hai.
+        </p>
+
+        <button onclick="showLexicalScope()">
+            Test Lexical Scope
+        </button>
+
+        <div class="output" id="lexicalOutput">
+            Click the button to see output.
+        </div>
+    </div>
+
+    <!-- Call Stack -->
+    <div class="card">
+        <h2>5. Interactive Call Stack</h2>
+
+        <p>
+            Buttons click karke functions ko Call Stack mein add aur remove karo.
+        </p>
+
+        <button id="firstBtn" onclick="pushFunction('first')">
+            Call first()
+        </button>
+
+        <button id="secondBtn" onclick="pushFunction('second')" disabled>
+            Call second()
+        </button>
+
+        <button id="thirdBtn" onclick="pushFunction('third')" disabled>
+            Call third()
+        </button>
+
+        <button id="returnBtn" onclick="popFunction()" disabled>
+            Return Function
+        </button>
+
+        <button onclick="resetStack()">
+            Reset Stack
+        </button>
+
+        <div id="stackContainer">
+            <p class="empty">Call Stack is empty.</p>
+        </div>
+
+        <div class="output" id="stackOutput">
+            Start by calling first().
+        </div>
+    </div>
+
+    <!-- Quiz -->
+    <div class="card">
+        <h2>6. JavaScript Scope Quiz</h2>
+
+        <p>Which variable is block-scoped?</p>
+
+        <label class="quiz-option">
+            <input type="radio" name="answer" value="var">
+            var
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="answer" value="let">
+            let
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="answer" value="global">
+            All global variables
+        </label>
+
+        <button onclick="checkQuiz()">Submit Answer</button>
+
+        <div id="quizResult"></div>
+    </div>
+
+</div>
+
+<script>
+
+    // Global scope
+    const college = "ABC College";
+
+    function showGlobal() {
+        document.getElementById("globalOutput").textContent =
+            "Global variable accessed successfully: " + college;
+    }
+
+    // Function scope
+    function showFunctionScope() {
+
+        function student() {
+            let name = "Deepanshu";
+            return name;
+        }
+
+        document.getElementById("functionOutput").textContent =
+            "Inside function: " + student() +
+            "\nOutside function: name is not accessible.";
+    }
+
+    // Block scope
+    function showBlockScope() {
+
+        {
+            let city = "Prayagraj";
+
+            document.getElementById("blockOutput").textContent =
+                "Inside block: " + city;
+        }
+
+        document.getElementById("blockOutput").textContent +=
+            "\nOutside block: city is not accessible.";
+    }
+
+    // Lexical scope
+    function showLexicalScope() {
+
+        function outer() {
+            let message = "Hello from outer function!";
+
+            function inner() {
+                return message;
+            }
+
+            return inner();
+        }
+
+        document.getElementById("lexicalOutput").textContent =
+            outer();
+    }
+
+    // Interactive call stack
+    let callStack = [];
+
+    const stackContainer =
+        document.getElementById("stackContainer");
+
+    const stackOutput =
+        document.getElementById("stackOutput");
+
+    function renderStack() {
+
+        stackContainer.innerHTML = "";
+
+        if (callStack.length === 0) {
+            stackContainer.innerHTML =
+                '<p class="empty">Call Stack is empty.</p>';
+        }
+
+        callStack.forEach((name, index) => {
+
+            const item = document.createElement("div");
+
+            item.className = "stack-item";
+
+            item.textContent =
+                name + (index === callStack.length - 1
+                    ? " (TOP)"
+                    : "");
+
+            stackContainer.appendChild(item);
+        });
+
+        document.getElementById("firstBtn").disabled =
+            callStack.length !== 0;
+
+        document.getElementById("secondBtn").disabled =
+            callStack.length !== 1;
+
+        document.getElementById("thirdBtn").disabled =
+            callStack.length !== 2;
+
+        document.getElementById("returnBtn").disabled =
+            callStack.length === 0;
+    }
+
+    function pushFunction(name) {
+
+        if (callStack.length >= 3) return;
+
+        callStack.push(name);
+
+        stackOutput.textContent =
+            name + "() added to Call Stack.";
+
+        renderStack();
+    }
+
+    function popFunction() {
+
+        if (callStack.length === 0) return;
+
+        const removed = callStack.pop();
+
+        stackOutput.textContent =
+            removed + "() completed and removed from Call Stack.";
+
+        renderStack();
+    }
+
+    function resetStack() {
+
+        callStack = [];
+
+        stackOutput.textContent =
+            "Call Stack reset successfully.";
+
+        renderStack();
+    }
+
+    // Quiz
+    function checkQuiz() {
+
+        const selected =
+            document.querySelector('input[name="answer"]:checked');
+
+        const result = document.getElementById("quizResult");
+
+        if (!selected) {
+            result.textContent = "Please select an answer!";
+            result.style.color = "red";
+            return;
+        }
+
+        if (selected.value === "let") {
+            result.textContent = "Correct! let is block-scoped.";
+            result.style.color = "green";
+        } else {
+            result.textContent = "Incorrect! Try again.";
+            result.style.color = "red";
+        }
+    }
+
+    // Initial display
+    renderStack();
+
+</script>
+
+</body>
+</html>

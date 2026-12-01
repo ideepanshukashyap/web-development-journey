@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ES6 Smart Student Manager</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        .form, .dashboard {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .student-card {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 9px;
+            margin-top: 12px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .student-card p {
+            margin-top: 8px;
+            color: #475569;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .stat {
+            background: #dbeafe;
+            padding: 15px;
+            border-radius: 8px;
+            color: #1e40af;
+            text-align: center;
+        }
+
+        #message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>ES6 Smart Student Manager</h1>
+
+    <div class="form">
+        <h2>Add New Student</h2>
+
+        <input type="text" id="name" placeholder="Student Name">
+
+        <input type="number" id="marks" placeholder="Marks (0-100)">
+
+        <button id="addBtn">Add Student</button>
+
+        <p id="message"></p>
+    </div>
+
+    <div class="dashboard">
+
+        <h2>Student Statistics</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <h3 id="total">0</h3>
+                <p>Total Students</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="average">0</h3>
+                <p>Average Marks</p>
+            </div>
+        </div>
+
+        <h2>Student List</h2>
+
+        <div id="studentList"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Default parameters and object shorthand
+    const createStudent = (name = "Guest", marks = 0) => ({
+        name,
+        marks,
+        getGrade() {
+            if (this.marks >= 90) return "A+";
+            if (this.marks >= 75) return "A";
+            if (this.marks >= 60) return "B";
+            if (this.marks >= 40) return "C";
+            return "Fail";
+        }
+    });
+
+    // Initial student data
+    let students = [
+        createStudent("Rahul", 85),
+        createStudent("Amit", 92),
+        createStudent("Priya", 75)
+    ];
+
+    // Rest operator
+    const calculateTotal = (...marks) =>
+        marks.reduce((total, mark) => total + mark, 0);
+
+    // Arrow function and template literals
+    const displayStudents = () => {
+
+        const studentList = document.getElementById("studentList");
+
+        studentList.innerHTML = "";
+
+        students.forEach(({ name, marks, getGrade }) => {
+
+            const card = document.createElement("div");
+
+            card.className = "student-card";
+
+            card.innerHTML = `
+                <h3>${name}</h3>
+                <p>Marks: ${marks}/100</p>
+                <p>Grade: ${getGrade()}</p>
+            `;
+
+            studentList.appendChild(card);
+        });
+
+        // Destructuring
+        const [firstStudent, ...otherStudents] = students;
+
+        // Spread operator
+        const marksList = [...students.map(({ marks }) => marks)];
+
+        const total = calculateTotal(...marksList);
+
+        const average = students.length
+            ? (total / students.length).toFixed(2)
+            : 0;
+
+        document.getElementById("total").textContent = students.length;
+
+        document.getElementById("average").textContent = average;
+    };
+
+    // Add student
+    const addStudent = () => {
+
+        const nameInput = document.getElementById("name");
+        const marksInput = document.getElementById("marks");
+        const message = document.getElementById("message");
+
+        const name = nameInput.value.trim();
+        const marks = Number(marksInput.value);
+
+        if (!name || marksInput.value.trim() === "") {
+            message.textContent = "Please enter name and marks!";
+            message.style.color = "red";
+            return;
+        }
+
+        if (!Number.isFinite(marks) || marks < 0 || marks > 100) {
+            message.textContent = "Marks must be between 0 and 100!";
+            message.style.color = "red";
+            return;
+        }
+
+        // Spread operator to create updated array
+        const newStudent = createStudent(name, marks);
+
+        students = [...students, newStudent];
+
+        message.textContent = "Student added successfully!";
+        message.style.color = "green";
+
+        nameInput.value = "";
+        marksInput.value = "";
+
+        displayStudents();
+    };
+
+    // Event listener
+    document.getElementById("addBtn").addEventListener("click", addStudent);
+
+    // Start application
+    displayStudents();
+
+</script>
+
+</body>
+</html>

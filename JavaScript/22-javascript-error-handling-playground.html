@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Error Handling Playground</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px #00000010;
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-bottom: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            margin-top: 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .output {
+            background: #0f172a;
+            color: #4ade80;
+            padding: 15px;
+            margin-top: 14px;
+            border-radius: 8px;
+            min-height: 65px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+        }
+
+        .info {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 500px) {
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Error Handling Playground</h1>
+
+    <p class="subtitle">
+        Practice try, catch, finally and custom errors.
+    </p>
+
+    <!-- Age Validation -->
+    <div class="card">
+
+        <h2>1. Age Validation</h2>
+
+        <p class="info">
+            Enter your age. The program will validate it
+            using try, catch and finally.
+        </p>
+
+        <input
+            type="number"
+            id="age"
+            placeholder="Enter your age"
+        >
+
+        <button onclick="validateAge()">
+            Validate Age
+        </button>
+
+        <div class="output" id="ageOutput">
+            Validation result will appear here.
+        </div>
+
+    </div>
+
+    <!-- Custom Error -->
+    <div class="card">
+
+        <h2>2. Custom Error</h2>
+
+        <p class="info">
+            Enter a username. Empty username will generate
+            a custom ValidationError.
+        </p>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter username"
+        >
+
+        <button onclick="validateUsername()">
+            Check Username
+        </button>
+
+        <div class="output" id="usernameOutput">
+            Username result will appear here.
+        </div>
+
+    </div>
+
+    <!-- Division -->
+    <div class="card">
+
+        <h2>3. Division Error Handling</h2>
+
+        <input
+            type="number"
+            id="num1"
+            placeholder="Enter first number"
+        >
+
+        <input
+            type="number"
+            id="num2"
+            placeholder="Enter second number"
+        >
+
+        <button onclick="divideNumbers()">
+            Calculate Division
+        </button>
+
+        <div class="output" id="divisionOutput">
+            Division result will appear here.
+        </div>
+
+    </div>
+
+    <!-- Error Types -->
+    <div class="card">
+
+        <h2>4. Error Types Demo</h2>
+
+        <p class="info">
+            Click the buttons to see different JavaScript errors.
+        </p>
+
+        <button onclick="testReferenceError()">
+            ReferenceError
+        </button>
+
+        <button onclick="testTypeError()">
+            TypeError
+        </button>
+
+        <div class="output" id="errorOutput">
+            Error details will appear here.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Custom Error Class
+    class ValidationError extends Error {
+
+        constructor(message) {
+            super(message);
+            this.name = "ValidationError";
+        }
+
+    }
+
+    // 1. Age Validation
+    function validateAge() {
+
+        const ageInput = document.getElementById("age");
+        const output = document.getElementById("ageOutput");
+
+        try {
+
+            const value = ageInput.value.trim();
+
+            if (value === "") {
+                throw new ValidationError("Age is required!");
+            }
+
+            const age = Number(value);
+
+            if (!Number.isFinite(age) ||
+                !Number.isInteger(age) ||
+                age < 0 || age > 120) {
+                throw new ValidationError(
+                    "Please enter a valid age between 0 and 120."
+                );
+            }
+
+            if (age < 18) {
+                throw new ValidationError(
+                    "You must be at least 18 years old."
+                );
+            }
+
+            output.textContent = "Success! You are eligible.";
+            output.style.color = "#4ade80";
+
+        } catch (error) {
+
+            output.textContent =
+                error.name + ": " + error.message;
+
+            output.style.color = "#f87171";
+
+        } finally {
+
+            output.textContent +=
+                "\nValidation Complete.";
+
+        }
+
+    }
+
+    // 2. Username Validation
+    function validateUsername() {
+
+        const username =
+            document.getElementById("username").value.trim();
+
+        const output =
+            document.getElementById("usernameOutput");
+
+        try {
+
+            if (username === "") {
+                throw new ValidationError(
+                    "Username cannot be empty!"
+                );
+            }
+
+            if (username.length < 3) {
+                throw new ValidationError(
+                    "Username must contain at least 3 characters."
+                );
+            }
+
+            output.textContent =
+                "Username accepted: " + username;
+
+            output.style.color = "#4ade80";
+
+        } catch (error) {
+
+            output.textContent =
+                error.name + ": " + error.message;
+
+            output.style.color = "#f87171";
+
+        }
+
+    }
+
+    // 3. Division
+    function divideNumbers() {
+
+        const first =
+            document.getElementById("num1").value;
+
+        const second =
+            document.getElementById("num2").value;
+
+        const output =
+            document.getElementById("divisionOutput");
+
+        try {
+
+            if (first.trim() === "" || second.trim() === "") {
+                throw new Error("Both numbers are required!");
+            }
+
+            const a = Number(first);
+            const b = Number(second);
+
+            if (!Number.isFinite(a) || !Number.isFinite(b)) {
+                throw new Error("Please enter valid numbers!");
+            }
+
+            if (b === 0) {
+                throw new Error("Cannot divide by zero!");
+            }
+
+            const result = a / b;
+
+            output.textContent =
+                "Result: " + result;
+
+            output.style.color = "#4ade80";
+
+        } catch (error) {
+
+            output.textContent =
+                error.name + ": " + error.message;
+
+            output.style.color = "#f87171";
+
+        }
+
+    }
+
+    // 4. ReferenceError
+    function testReferenceError() {
+
+        const output =
+            document.getElementById("errorOutput");
+
+        try {
+
+            console.log(undefinedVariable);
+
+        } catch (error) {
+
+            output.textContent =
+                error.name + ": " + error.message;
+
+        }
+
+    }
+
+    // 5. TypeError
+    function testTypeError() {
+
+        const output =
+            document.getElementById("errorOutput");
+
+        try {
+
+            const user = null;
+
+            console.log(user.name);
+
+        } catch (error) {
+
+            output.textContent =
+                error.name + ": " + error.message;
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

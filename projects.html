@@ -4,263 +4,416 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="My web development projects, learning progress and coding journey.">
 <title>My Projects Dashboard | Web Development Journey</title>
 
 <style>
 :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --border: #dbe3ee;
+    --header: linear-gradient(135deg,#1e40af,#4338ca);
+    --shadow: 0 8px 25px rgba(15,23,42,.07);
+}
+body.dark {
     --bg: #0f172a;
     --card: #1e293b;
     --text: #f8fafc;
     --muted: #cbd5e1;
-    --primary: #2563eb;
+    --primary: #3b82f6;
     --border: #334155;
+    --header: linear-gradient(135deg,#172554,#312e81);
+    --shadow: 0 8px 25px rgba(0,0,0,.2);
 }
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
+html {
+    scroll-behavior: smooth;
+}
 body {
     font-family: Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
-    transition: 0.3s;
+    transition: background .3s,color .3s;
 }
-
+button,input,select {
+    font: inherit;
+}
+button,a {
+    -webkit-tap-highlight-color: transparent;
+}
 header {
+    background: var(--header);
+    color: white;
     text-align: center;
-    padding: 45px 20px;
-    background: linear-gradient(135deg, #1e40af, #4338ca);
+    padding: 48px 20px;
 }
-
 header h1 {
-    font-size: clamp(26px, 5vw, 42px);
+    font-size: clamp(27px,5vw,42px);
 }
-
 header p {
-    color: #dbeafe;
     margin-top: 8px;
+    opacity: .9;
 }
-
 .container {
     max-width: 1200px;
     margin: auto;
     padding: 30px 20px;
 }
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 25px;
+.section-heading {
+    margin: 30px 0 15px;
 }
-
-.stat-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 18px;
-    text-align: center;
-    border-radius: 12px;
-}
-
-.stat-card h2 {
-    color: #60a5fa;
-    font-size: 28px;
-}
-
-.stat-card p {
+.section-heading p {
     color: var(--muted);
     font-size: 14px;
 }
-
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform .25s;
+}
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+.stat-card h2 {
+    color: var(--primary);
+    font-size: 29px;
+}
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+.progress-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 20px;
+}
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+.progress-top p {
+    color: var(--muted);
+    font-size: 14px;
+}
+.progress-track {
+    height: 12px;
+    background: var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#2563eb,#22c55e);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+.toolbar {
+    margin: 28px 0 18px;
+}
 .search-box {
     width: 100%;
-    padding: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
     background: var(--card);
     color: var(--text);
-    border: 1px solid #475569;
-    border-radius: 8px;
-    font-size: 16px;
-    margin-bottom: 18px;
+    outline: none;
 }
-
-.search-box::placeholder {
-    color: #94a3b8;
+.search-box:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
 }
-
-.controls {
+.toolbar-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 25px;
+    margin-top: 14px;
 }
-
 .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 9px;
 }
-
-button, select {
-    cursor: pointer;
-}
-
-.filter-btn, .control-btn {
-    padding: 10px 16px;
-    border: 1px solid #475569;
+.control-btn,.filter-btn {
+    border: 1px solid var(--border);
     border-radius: 25px;
+    padding: 10px 15px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    transition: .2s;
+}
+.filter-btn:hover,.control-btn:hover {
+    border-color: var(--primary);
+}
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+.sort-select {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 13px;
     background: var(--card);
     color: var(--text);
 }
-
-.filter-btn.active,
-.filter-btn:hover {
-    background: var(--primary);
-    border-color: var(--primary);
-}
-
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
 }
-
 .project-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
     overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: var(--shadow);
+    transition: transform .25s,box-shadow .25s;
+    animation: fadeUp .5s ease both;
 }
-
 .project-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
-    border-color: #60a5fa;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(37,99,235,.13);
 }
-
-.project-thumbnail {
-    width: 100%;
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.thumbnail {
     height: 165px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    overflow: hidden;
+}
+.thumbnail.html {
+    background: linear-gradient(135deg,#e44d26,#f16529);
+}
+.thumbnail.css {
+    background: linear-gradient(135deg,#1572b6,#33a9dc);
+}
+.thumbnail.javascript {
+    background: linear-gradient(135deg,#b8860b,#f0db4f);
+    color: #222;
+}
+.thumbnail img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     display: block;
-    background: #334155;
 }
-
-.project-content {
+.preview-icon {
+    font-size: 42px;
+}
+.preview-title {
+    font-weight: bold;
+    font-size: 15px;
+    text-align: center;
+    padding: 0 10px;
+}
+.project-info {
     padding: 18px;
 }
-
-.tag {
+.category {
     display: inline-block;
-    background: #1d4ed8;
-    color: white;
-    padding: 4px 11px;
+    padding: 5px 10px;
     border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
     font-size: 12px;
-}
-
-.project-card h3 {
-    margin: 12px 0;
-    font-size: 19px;
-}
-
-.project-card p {
-    color: var(--muted);
-    font-size: 14px;
-    min-height: 45px;
-    margin-bottom: 15px;
-}
-
-.project-link {
-    display: inline-block;
-    color: #93c5fd;
-    text-decoration: none;
     font-weight: bold;
 }
-
-.project-link:hover {
+.project-info h3 {
+    margin: 11px 0 7px;
+    font-size: 18px;
+}
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 44px;
+}
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+.project-actions a,.details-btn,.complete-btn {
+    display: inline-block;
+    text-decoration: none;
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 11px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+.live-link {
+    background: var(--primary);
     color: white;
 }
-
-#noResults {
+.code-link {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border) !important;
+}
+.details-btn {
+    background: #475569;
+    color: white;
+}
+.complete-btn {
+    background: #dcfce7;
+    color: #166534;
+}
+.complete-btn.done {
+    background: #166534;
+    color: white;
+}
+.project-actions a:hover,.details-btn:hover,.complete-btn:hover {
+    transform: translateY(-2px);
+}
+.empty-message {
     display: none;
+    grid-column: 1/-1;
     text-align: center;
-    padding: 30px;
-    color: #fbbf24;
-    background: var(--card);
-    border-radius: 10px;
-    margin-top: 20px;
-}
-
-.github-section {
-    text-align: center;
-    background: var(--card);
-    padding: 35px 15px;
-    border-radius: 12px;
-    margin-top: 45px;
-}
-
-.github-section p {
+    padding: 35px;
     color: var(--muted);
-    margin: 10px 0 18px;
+    background: var(--card);
+    border-radius: 12px;
 }
-
+.github-section {
+    margin-top: 40px;
+    padding: 35px 20px;
+    text-align: center;
+    color: white;
+    background: #1e293b;
+    border-radius: 14px;
+}
+.github-section p {
+    color: #cbd5e1;
+    margin: 10px 0 20px;
+}
 .github-btn {
     display: inline-block;
-    background: var(--primary);
-    padding: 12px 22px;
+    background: #2563eb;
     color: white;
     text-decoration: none;
-    border-radius: 7px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
 }
-
 footer {
     text-align: center;
     padding: 25px;
-    color: #94a3b8;
+    color: var(--muted);
+    font-size: 13px;
 }
-
-/* Light Mode */
-
-body.light-mode {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #475569;
-    --border: #cbd5e1;
+/* Project details popup */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(2,6,23,.75);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
 }
-
-body.light-mode .search-box,
-body.light-mode .filter-btn {
-    background: white;
-    color: #0f172a;
+.modal.show {
+    display: flex;
 }
-
-body.light-mode .filter-btn.active {
+.modal-content {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    position: relative;
+    animation: fadeUp .25s ease;
+}
+.modal-content h2 {
+    margin: 12px 0;
+}
+.modal-content p {
+    color: var(--muted);
+}
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 25px;
+    cursor: pointer;
+}
+.modal-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.modal-links a {
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 7px;
     background: var(--primary);
     color: white;
+    font-size: 13px;
 }
-
-/* Responsive Design */
-
-@media(max-width: 650px) {
-    .stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .controls {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
+@media(max-width:900px) {
     .project-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+@media(max-width:600px) {
+    header { padding: 35px 15px; }
+    .container { padding: 22px 14px; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+    .project-grid { grid-template-columns: 1fr; }
+    .toolbar-row { align-items: stretch; }
+    .filters { width: 100%; }
+    .filter-btn { flex: 1; }
+    .sort-select { width: 100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -275,224 +428,381 @@ body.light-mode .filter-btn.active {
 
 <main class="container">
 
-    <!-- Project Statistics -->
-    <div class="stats">
+    <section class="stats">
         <div class="stat-card">
             <h2 id="totalCount">0</h2>
             <p>Total Projects</p>
         </div>
-
         <div class="stat-card">
             <h2 id="htmlCount">0</h2>
             <p>HTML Projects</p>
         </div>
-
         <div class="stat-card">
             <h2 id="cssCount">0</h2>
             <p>CSS Projects</p>
         </div>
-
         <div class="stat-card">
             <h2 id="jsCount">0</h2>
             <p>JavaScript Projects</p>
         </div>
-    </div>
+    </section>
 
-    <!-- Search -->
-    <input
-        type="search"
-        id="searchInput"
-        class="search-box"
-        placeholder="🔍 Search your projects..."
-    >
+    <section class="progress-panel">
+        <div class="progress-top">
+            <div>
+                <h3>My Learning Progress 🎯</h3>
+                <p id="progressText">0 of 15 projects completed</p>
+            </div>
+            <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </section>
 
-    <!-- Controls -->
-    <div class="controls">
+    <section class="toolbar">
+        <input
+            type="search"
+            id="searchInput"
+            class="search-box"
+            placeholder="🔍 Search projects by name or technology..."
+            aria-label="Search projects"
+        >
 
-        <button id="themeToggle" class="control-btn">
-            ☀️ Light Mode
-        </button>
+        <div class="toolbar-row">
+            <div class="filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="HTML">HTML</button>
+                <button class="filter-btn" data-category="CSS">CSS</button>
+                <button class="filter-btn" data-category="JavaScript">JavaScript</button>
+            </div>
 
-        <select id="sortSelect" class="control-btn">
-            <option value="default">Default Order</option>
-            <option value="asc">Name: A to Z</option>
-            <option value="desc">Name: Z to A</option>
-        </select>
+            <div style="display:flex;gap:9px;flex-wrap:wrap">
+                <select class="sort-select" id="sortSelect" aria-label="Sort projects">
+                    <option value="default">Default Order</option>
+                    <option value="asc">Name: A to Z</option>
+                    <option value="desc">Name: Z to A</option>
+                </select>
+                <button class="control-btn" id="themeToggle">🌙 Dark Mode</button>
+            </div>
+        </div>
+    </section>
 
-    </div>
-
-    <!-- Category Filters -->
-    <div class="filters">
-        <button class="filter-btn active" data-category="all">All</button>
-        <button class="filter-btn" data-category="HTML">HTML</button>
-        <button class="filter-btn" data-category="CSS">CSS</button>
-        <button class="filter-btn" data-category="JavaScript">JavaScript</button>
-    </div>
-
-    <!-- Projects -->
     <div class="project-grid" id="projectGrid">
 
-        <div class="project-card" data-category="HTML">
-            <div class="project-content">
-                <span class="tag">HTML</span>
+        <article class="project-card" data-category="HTML"
+            data-title="HTML Introduction"
+            data-description="Learn the fundamentals of HTML and build your first webpage.">
+            <div class="thumbnail html">
+                <span class="preview-icon">🌐</span>
+                <span class="preview-title">HTML Introduction</span>
+            </div>
+            <div class="project-info">
+                <span class="category">HTML</span>
                 <h3>HTML Introduction</h3>
-                <p>Learn the fundamentals of HTML.</p>
-                <a class="project-link" href="HTML/01-introduction.html">Open Project →</a>
+                <p>Learn the fundamentals of HTML and build your first webpage.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="HTML/01-introduction.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/tree/main/HTML" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="HTML">
-            <div class="project-content">
-                <span class="tag">HTML</span>
+        <article class="project-card" data-category="HTML"
+            data-title="HTML Forms"
+            data-description="Practice forms and input fields using HTML.">
+            <div class="thumbnail html">
+                <span class="preview-icon">📝</span>
+                <span class="preview-title">HTML Forms</span>
+            </div>
+            <div class="project-info">
+                <span class="category">HTML</span>
                 <h3>HTML Forms</h3>
-                <p>Practice forms and input fields.</p>
-                <a class="project-link" href="HTML/08-html-forms-and-input-fields.html">Open Project →</a>
+                <p>Practice forms and input fields using HTML.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="HTML/08-html-forms-and-input-fields.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/HTML/08-html-forms-and-input-fields.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="HTML">
-            <div class="project-content">
-                <span class="tag">HTML</span>
+        <article class="project-card" data-category="HTML"
+            data-title="Semantic HTML"
+            data-description="Understand semantic page structure and meaningful HTML elements.">
+            <div class="thumbnail html">
+                <span class="preview-icon">🏗️</span>
+                <span class="preview-title">Semantic HTML</span>
+            </div>
+            <div class="project-info">
+                <span class="category">HTML</span>
                 <h3>Semantic HTML</h3>
-                <p>Understand semantic page structure.</p>
-                <a class="project-link" href="HTML/10-semantic-html.html">Open Project →</a>
+                <p>Understand semantic page structure and meaningful HTML elements.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="HTML/10-semantic-html.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/HTML/10-semantic-html.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="HTML">
-            <div class="project-content">
-                <span class="tag">HTML</span>
+        <article class="project-card" data-category="HTML"
+            data-title="HTML Tables"
+            data-description="Practice creating structured HTML tables.">
+            <div class="thumbnail html">
+                <span class="preview-icon">📊</span>
+                <span class="preview-title">HTML Tables</span>
+            </div>
+            <div class="project-info">
+                <span class="category">HTML</span>
                 <h3>HTML Tables</h3>
-                <p>Practice creating HTML tables.</p>
-                <a class="project-link" href="HTML/07-html-tables.html">Open Project →</a>
+                <p>Practice creating structured HTML tables.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="HTML/07-html-tables.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/HTML/07-html-tables.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="CSS">
-            <img class="project-thumbnail"
-                 src="personal-portfolio.webp.webp"
-                 alt="Personal Portfolio Screenshot">
-            <div class="project-content">
-                <span class="tag">CSS</span>
+        <article class="project-card" data-category="CSS"
+            data-title="Personal Portfolio"
+            data-description="A responsive personal portfolio website built with HTML and CSS.">
+            <div class="thumbnail">
+                <img src="personal-portfolio.webp.webp" alt="Personal Portfolio preview">
+            </div>
+            <div class="project-info">
+                <span class="category">CSS</span>
                 <h3>Personal Portfolio</h3>
                 <p>A responsive personal portfolio website.</p>
-                <a class="project-link" href="CSS/01-personal-portfolio/">Open Portfolio →</a>
+                <div class="project-actions">
+                    <a class="live-link" href="CSS/01-personal-portfolio/">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/tree/main/CSS/01-personal-portfolio" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <img class="project-thumbnail"
-                 src="student-marks-analyzer.webp.webp"
-                 alt="Student Marks Analyzer Screenshot">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
+        <article class="project-card" data-category="JavaScript"
+            data-title="Student Marks Analyzer"
+            data-description="Analyze student marks and display performance statistics using JavaScript.">
+            <div class="thumbnail">
+                <img src="student-marks-analyzer.webp.webp" alt="Student Marks Analyzer preview">
+            </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
                 <h3>Student Marks Analyzer</h3>
                 <p>Analyze student marks using JavaScript.</p>
-                <a class="project-link" href="JavaScript/09-student-marks-analyzer/">Open Project →</a>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/09-student-marks-analyzer/">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/tree/main/JavaScript/09-student-marks-analyzer" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <img class="project-thumbnail"
-                 src="todo-list.webp.webp"
-                 alt="To-Do List Screenshot">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
+        <article class="project-card" data-category="JavaScript"
+            data-title="To-Do List"
+            data-description="Manage tasks, mark them completed and save them with localStorage.">
+            <div class="thumbnail">
+                <img src="todo-list.webp.webp" alt="To-Do List preview">
+            </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
                 <h3>To-Do List</h3>
-                <p>Manage tasks with localStorage.</p>
-                <a class="project-link" href="JavaScript/11-todo-list-project/">Open Project →</a>
+                <p>Manage tasks with JavaScript and localStorage.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/11-todo-list-project/">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/tree/main/JavaScript/11-todo-list-project" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
+        <article class="project-card" data-category="JavaScript"
+            data-title="Fetch API User Directory"
+            data-description="Fetch and display users from an external API.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">👥</span>
+                <span class="preview-title">Fetch API User Directory</span>
+            </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
                 <h3>Fetch API User Directory</h3>
-                <p>Fetch and display users from an API.</p>
-                <a class="project-link" href="JavaScript/14-fetch-api-user-directory.html">Open Project →</a>
+                <p>Fetch and display users from an external API.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/14-fetch-api-user-directory.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/JavaScript/14-fetch-api-user-directory.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
+        <article class="project-card" data-category="JavaScript"
+            data-title="Promise Data Loader"
+            data-description="Practice JavaScript Promises and asynchronous operations.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">⏳</span>
+                <span class="preview-title">Promise Data Loader</span>
+            </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
                 <h3>Promise Data Loader</h3>
-                <p>Practice JavaScript Promises.</p>
-                <a class="project-link" href="JavaScript/15-promise-data-loader.html">Open Project →</a>
+                <p>Practice JavaScript Promises and asynchronous operations.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/15-promise-data-loader.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/JavaScript/15-promise-data-loader.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
+        <article class="project-card" data-category="JavaScript"
+            data-title="Student Profile Dashboard"
+            data-description="Explore modern JavaScript ES6 features.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">👤</span>
+                <span class="preview-title">Student Profile Dashboard</span>
+            </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
                 <h3>Student Profile Dashboard</h3>
-                <p>Practice modern JavaScript features.</p>
-                <a class="project-link" href="JavaScript/17-es6-student-profile-dashboard.html">Open Project →</a>
+                <p>Explore modern JavaScript ES6 features.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/17-es6-student-profile-dashboard.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/JavaScript/17-es6-student-profile-dashboard.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
+        <article class="project-card" data-category="JavaScript"
+            data-title="Smart Student Manager"
+            data-description="Manage student information using JavaScript.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">🎓</span>
+                <span class="preview-title">Smart Student Manager</span>
+            </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
                 <h3>Smart Student Manager</h3>
-                <p>Manage student information.</p>
-                <a class="project-link" href="JavaScript/18-es6-smart-student-manager.html">Open Project →</a>
+                <p>Manage student information using JavaScript.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/18-es6-smart-student-manager.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/JavaScript/18-es6-smart-student-manager.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
             </div>
-        </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
-                <h3>Hoisting Playground</h3>
-                <p>Understand JavaScript hoisting.</p>
-                <a class="project-link" href="JavaScript/19-javascript-hoisting-playground.html">Open Project →</a>
+        <article class="project-card" data-category="JavaScript"
+            data-title="JavaScript Hoisting Playground"
+            data-description="Understand JavaScript hoisting with practical examples.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">🔍</span>
+                <span class="preview-title">Hoisting Playground</span>
             </div>
-        </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
+                <h3>JavaScript Hoisting Playground</h3>
+                <p>Understand JavaScript hoisting with practical examples.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/19-javascript-hoisting-playground.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/JavaScript/19-javascript-hoisting-playground.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
+            </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
-                <h3>Scope and Call Stack</h3>
-                <p>Explore scope and function execution.</p>
-                <a class="project-link" href="JavaScript/20-javascript-scope-callstack-visualizer.html">Open Project →</a>
+        <article class="project-card" data-category="JavaScript"
+            data-title="Scope and Call Stack Visualizer"
+            data-description="Explore JavaScript scope and function execution.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">📚</span>
+                <span class="preview-title">Scope and Call Stack</span>
             </div>
-        </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
+                <h3>Scope and Call Stack Visualizer</h3>
+                <p>Explore JavaScript scope and function execution.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/20-javascript-scope-callstack-visualizer.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/JavaScript/20-javascript-scope-callstack-visualizer.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
+            </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript</span>
-                <h3>Event Loop Visualizer</h3>
-                <p>Understand the JavaScript event loop.</p>
-                <a class="project-link" href="JavaScript/21-javascript-event-loop-visualizer.html">Open Project →</a>
+        <article class="project-card" data-category="JavaScript"
+            data-title="JavaScript Event Loop Visualizer"
+            data-description="Understand the JavaScript event loop and asynchronous tasks.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">⚡</span>
+                <span class="preview-title">Event Loop Visualizer</span>
             </div>
-        </div>
+            <div class="project-info">
+                <span class="category">JavaScript</span>
+                <h3>JavaScript Event Loop Visualizer</h3>
+                <p>Understand the JavaScript event loop and asynchronous tasks.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/21-javascript-event-loop-visualizer.html">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/blob/main/JavaScript/21-javascript-event-loop-visualizer.html" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
+            </div>
+        </article>
 
-        <div class="project-card" data-category="JavaScript">
-            <div class="project-content">
-                <span class="tag">JavaScript Modules</span>
-                <h3>Modules Calculator</h3>
-                <p>Calculator built using import and export.</p>
-                <a class="project-link" href="JavaScript/23-javascript-modules-calculator/">Open Project →</a>
+        <article class="project-card" data-category="JavaScript"
+            data-title="JavaScript Modules Calculator"
+            data-description="Calculator built using JavaScript import and export modules.">
+            <div class="thumbnail javascript">
+                <span class="preview-icon">🧮</span>
+                <span class="preview-title">Modules Calculator</span>
             </div>
+            <div class="project-info">
+                <span class="category">JavaScript Modules</span>
+                <h3>JavaScript Modules Calculator</h3>
+                <p>Calculator built using JavaScript import and export.</p>
+                <div class="project-actions">
+                    <a class="live-link" href="JavaScript/23-javascript-modules-calculator/">Live Demo →</a>
+                    <a class="code-link" href="https://github.com/ideepanshukashyap/web-development-journey/tree/main/JavaScript/23-javascript-modules-calculator" target="_blank" rel="noopener">View Code →</a>
+                    <button class="details-btn">Details</button>
+                    <button class="complete-btn">Mark Complete</button>
+                </div>
+            </div>
+        </article>
+
+        <div class="empty-message" id="emptyMessage">
+            <h3>No projects found 🔍</h3>
+            <p>Try another search or category.</p>
         </div>
 
     </div>
 
-    <div id="noResults">
-        <h3>No projects found!</h3>
-        <p>Try another search or category.</p>
-    </div>
-
-    <div class="github-section">
+    <section class="github-section">
         <h2>Explore My GitHub 🚀</h2>
         <p>Check out my source code and development journey.</p>
-
         <a class="github-btn"
            href="https://github.com/ideepanshukashyap/web-development-journey"
-           target="_blank" rel="noopener noreferrer">
-            Visit GitHub Repository
+           target="_blank" rel="noopener">
+            Visit GitHub Repository →
         </a>
-    </div>
+    </section>
 
 </main>
 
@@ -500,122 +810,228 @@ body.light-mode .filter-btn.active {
     Made with ❤️ | My Web Development Journey
 </footer>
 
-<script>
+<!-- Project Details Popup -->
+<div class="modal" id="projectModal" role="dialog"
+     aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+        <span class="category" id="modalCategory">Project</span>
+        <h2 id="modalTitle">Project Title</h2>
+        <p id="modalDescription">Project description</p>
+        <div class="modal-links">
+            <a href="#" id="modalLive" target="_blank" rel="noopener">Live Demo →</a>
+            <a href="#" id="modalCode" target="_blank" rel="noopener">View Code →</a>
+        </div>
+    </div>
+</div>
 
-// Select Elements
-const cards = [...document.querySelectorAll(".project-card")];
+<script>
+const cards = Array.from(document.querySelectorAll(".project-card"));
+const grid = document.getElementById("projectGrid");
 const searchInput = document.getElementById("searchInput");
 const filterButtons = document.querySelectorAll(".filter-btn");
-const noResults = document.getElementById("noResults");
-const projectGrid = document.getElementById("projectGrid");
 const sortSelect = document.getElementById("sortSelect");
 const themeToggle = document.getElementById("themeToggle");
+const emptyMessage = document.getElementById("emptyMessage");
 
 let activeCategory = "all";
 
-// Project Counters
-document.getElementById("totalCount").textContent = cards.length;
-document.getElementById("htmlCount").textContent =
-    cards.filter(card => card.dataset.category === "HTML").length;
-document.getElementById("cssCount").textContent =
-    cards.filter(card => card.dataset.category === "CSS").length;
-document.getElementById("jsCount").textContent =
-    cards.filter(card => card.dataset.category === "JavaScript").length;
+const STORAGE_KEYS = {
+    theme: "dashboardTheme",
+    completed: "dashboardCompletedProjects"
+};
 
-// Search and Filter
+function getCompletedProjects() {
+    try {
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEYS.completed) || "[]"
+        );
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
+
+let completedProjects = getCompletedProjects();
+
+function updateStats() {
+    document.getElementById("totalCount").textContent = cards.length;
+    document.getElementById("htmlCount").textContent =
+        cards.filter(card => card.dataset.category === "HTML").length;
+    document.getElementById("cssCount").textContent =
+        cards.filter(card => card.dataset.category === "CSS").length;
+    document.getElementById("jsCount").textContent =
+        cards.filter(card => card.dataset.category === "JavaScript").length;
+
+    const completed = completedProjects.length;
+    const percentage = cards.length
+        ? Math.round((completed / cards.length) * 100)
+        : 0;
+
+    document.getElementById("progressText").textContent =
+        `${completed} of ${cards.length} projects completed`;
+
+    document.getElementById("progressPercent").textContent =
+        percentage + "%";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
+}
+
+function updateCompletionButtons() {
+    cards.forEach(card => {
+        const title = card.dataset.title;
+        const button = card.querySelector(".complete-btn");
+        const isDone = completedProjects.includes(title);
+
+        button.classList.toggle("done", isDone);
+        button.textContent = isDone ? "✓ Completed" : "Mark Complete";
+        button.setAttribute("aria-pressed", String(isDone));
+    });
+}
+
+function saveCompletion() {
+    localStorage.setItem(
+        STORAGE_KEYS.completed,
+        JSON.stringify(completedProjects)
+    );
+    updateCompletionButtons();
+    updateStats();
+}
+
+cards.forEach(card => {
+    const title = card.dataset.title;
+
+    card.querySelector(".complete-btn").addEventListener("click", () => {
+        if (completedProjects.includes(title)) {
+            completedProjects = completedProjects.filter(item => item !== title);
+        } else {
+            completedProjects.push(title);
+        }
+        saveCompletion();
+    });
+
+    card.querySelector(".details-btn").addEventListener("click", () => {
+        openDetails(card);
+    });
+});
+
 function filterProjects() {
-
-    const searchText = searchInput.value.toLowerCase().trim();
+    const query = searchInput.value.toLowerCase().trim();
     let visibleCount = 0;
 
     cards.forEach(card => {
-
-        const category = card.dataset.category;
-        const text = card.textContent.toLowerCase();
+        const matchesSearch =
+            card.textContent.toLowerCase().includes(query);
 
         const matchesCategory =
             activeCategory === "all" ||
-            category === activeCategory;
+            card.dataset.category === activeCategory;
 
-        const matchesSearch = text.includes(searchText);
+        const visible = matchesSearch && matchesCategory;
 
-        if (matchesCategory && matchesSearch) {
-            card.style.display = "block";
-            visibleCount++;
-        } else {
-            card.style.display = "none";
-        }
+        card.hidden = !visible;
 
+        if (visible) visibleCount++;
     });
 
-    noResults.style.display =
+    emptyMessage.style.display =
         visibleCount === 0 ? "block" : "none";
 }
 
 searchInput.addEventListener("input", filterProjects);
 
-// Category Filters
 filterButtons.forEach(button => {
-
     button.addEventListener("click", () => {
-
-        filterButtons.forEach(btn =>
-            btn.classList.remove("active")
-        );
-
+        filterButtons.forEach(item => item.classList.remove("active"));
         button.classList.add("active");
         activeCategory = button.dataset.category;
-
         filterProjects();
-
     });
-
 });
 
-// Dark and Light Mode
-themeToggle.addEventListener("click", () => {
+const defaultOrder = [...cards];
 
-    document.body.classList.toggle("light-mode");
+sortSelect.addEventListener("change", () => {
+    const sorted = [...defaultOrder];
 
-    const isLight =
-        document.body.classList.contains("light-mode");
-
-    themeToggle.textContent =
-        isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
-
-});
-
-// Project Sorting
-const originalOrder = [...cards];
-
-sortSelect.addEventListener("change", function() {
-
-    let sortedCards = [...originalOrder];
-
-    if (this.value === "asc") {
-        sortedCards.sort((a, b) =>
-            a.querySelector("h3").textContent.localeCompare(
-                b.querySelector("h3").textContent
-            )
+    if (sortSelect.value === "asc") {
+        sorted.sort((a,b) =>
+            a.dataset.title.localeCompare(b.dataset.title)
+        );
+    } else if (sortSelect.value === "desc") {
+        sorted.sort((a,b) =>
+            b.dataset.title.localeCompare(a.dataset.title)
         );
     }
 
-    if (this.value === "desc") {
-        sortedCards.sort((a, b) =>
-            b.querySelector("h3").textContent.localeCompare(
-                a.querySelector("h3").textContent
-            )
-        );
-    }
-
-    sortedCards.forEach(card => {
-        projectGrid.appendChild(card);
-    });
-
+    sorted.forEach(card => grid.insertBefore(card, emptyMessage));
     filterProjects();
-
 });
 
+/* Theme */
+function applyTheme(theme) {
+    document.body.classList.toggle("dark", theme === "dark");
+    themeToggle.textContent =
+        theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+let savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+if (savedTheme !== "dark" && savedTheme !== "light") {
+    savedTheme = "dark";
+}
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+    const nextTheme = document.body.classList.contains("dark")
+        ? "light"
+        : "dark";
+
+    localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
+    applyTheme(nextTheme);
+});
+
+/* Details Popup */
+const modal = document.getElementById("projectModal");
+
+function openDetails(card) {
+    document.getElementById("modalTitle").textContent =
+        card.dataset.title;
+
+    document.getElementById("modalCategory").textContent =
+        card.dataset.category;
+
+    document.getElementById("modalDescription").textContent =
+        card.dataset.description;
+
+    document.getElementById("modalLive").href =
+        card.querySelector(".live-link").href;
+
+    document.getElementById("modalCode").href =
+        card.querySelector(".code-link").href;
+
+    modal.classList.add("show");
+    document.getElementById("closeModal").focus();
+}
+
+function closeDetails() {
+    modal.classList.remove("show");
+}
+
+document.getElementById("closeModal").addEventListener("click", closeDetails);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) closeDetails();
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeDetails();
+});
+
+/* Initial Setup */
+updateStats();
+updateCompletionButtons();
+filterProjects();
 </script>
 
 </body>

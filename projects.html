@@ -311,6 +311,48 @@ body.light-mode .stat-card p {
     transform: translateY(-2px);
     opacity: 0.85;
 }
+        /* Project Thumbnail Preview */
+
+.project-thumbnail {
+    height: 145px;
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+.project-thumbnail .preview-icon {
+    font-size: 42px;
+}
+
+.project-thumbnail .preview-title {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.project-thumbnail.html-preview {
+    background: linear-gradient(135deg, #e44d26, #f16529);
+}
+
+.project-thumbnail.css-preview {
+    background: linear-gradient(135deg, #1572b6, #33a9dc);
+}
+
+.project-thumbnail.js-preview {
+    background: linear-gradient(135deg, #b8860b, #f0db4f);
+    color: #222;
+}
+
+.project-thumbnail.other-preview {
+    background: linear-gradient(135deg, #4338ca, #9333ea);
+}
     </style>
 </head>
 
@@ -692,6 +734,50 @@ allProjectCards.forEach((card) => {
 
     actionContainer.appendChild(liveLink);
     actionContainer.appendChild(codeLink);
+
+});
+    // Automatically Add Project Thumbnails
+
+const cards = document.querySelectorAll(".project-card");
+
+cards.forEach((card) => {
+
+    if (card.querySelector(".project-thumbnail")) return;
+
+    const title = card.querySelector("h3");
+    const category = card.dataset.category;
+
+    if (!title) return;
+
+    let icon = "🚀";
+    let previewClass = "other-preview";
+
+    if (category === "HTML") {
+        icon = "🌐";
+        previewClass = "html-preview";
+    } 
+    else if (category === "CSS") {
+        icon = "🎨";
+        previewClass = "css-preview";
+    } 
+    else if (category === "JavaScript") {
+        icon = "⚡";
+        previewClass = "js-preview";
+    }
+
+    const thumbnail = document.createElement("div");
+
+    thumbnail.className =
+        `project-thumbnail ${previewClass}`;
+
+    thumbnail.innerHTML = `
+        <span class="preview-icon">${icon}</span>
+        <span class="preview-title">
+            ${title.textContent}
+        </span>
+    `;
+
+    card.insertBefore(thumbnail, card.firstChild);
 
 });
 </script>

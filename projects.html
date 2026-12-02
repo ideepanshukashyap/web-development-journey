@@ -277,6 +277,40 @@ body.light-mode .control-btn {
 body.light-mode .stat-card p {
     color: #475569;
 }
+        /* Project Action Buttons */
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.project-actions a {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.live-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.code-btn {
+    background: #334155;
+    color: white;
+    border: 1px solid #64748b;
+}
+
+.project-actions a:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
     </style>
 </head>
 
@@ -620,6 +654,46 @@ totalCount.textContent = total;
 htmlCount.textContent = html;
 cssCount.textContent = css;
 jsCount.textContent = javascript;
+    // Automatically Add GitHub Source Links
+
+const allProjectCards = document.querySelectorAll(".project-card");
+
+allProjectCards.forEach((card) => {
+
+    const liveLink = card.querySelector(".project-link");
+
+    if (!liveLink) return;
+
+    const projectPath = liveLink.getAttribute("href");
+
+    const isFolder = projectPath.endsWith("/");
+
+    const githubType = isFolder ? "tree" : "blob";
+
+    const githubURL =
+        `https://github.com/ideepanshukashyap/web-development-journey/${githubType}/main/${projectPath}`;
+
+    const actionContainer = document.createElement("div");
+    actionContainer.className = "project-actions";
+
+    liveLink.textContent = "Live Demo →";
+    liveLink.className = "live-btn";
+
+    const codeLink = document.createElement("a");
+
+    codeLink.href = githubURL;
+    codeLink.textContent = "View Code →";
+    codeLink.className = "code-btn";
+
+    codeLink.target = "_blank";
+    codeLink.rel = "noopener noreferrer";
+
+    liveLink.parentNode.insertBefore(actionContainer, liveLink);
+
+    actionContainer.appendChild(liveLink);
+    actionContainer.appendChild(codeLink);
+
+});
 </script>
 
 </body>
